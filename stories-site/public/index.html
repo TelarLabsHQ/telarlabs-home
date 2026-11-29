@@ -162,7 +162,7 @@ input[type=text]{width:100%;background:var(--bg);color:var(--fg);border:1px soli
     <div class="intro"><b>📖 A picture book that talks.</b> Telar Stories is made for teachers, parents and churches with no video-editing skills. Pick a story, change the words if you like, and get a narrated video with pictures, gentle movements and captions. No timelines, no complicated effects, no big animations, just a simple story told well. <a href="guides/" style="color:#ffb3c1;font-weight:700;white-space:nowrap">Read the short guides →</a> &nbsp;·&nbsp; <a href="stories/" style="color:#ffb3c1;font-weight:700;white-space:nowrap">🖨 Free printables →</a> &nbsp;·&nbsp; <a href="games/" style="color:#ffb3c1;font-weight:700;white-space:nowrap">🎮 Games →</a></div>
     <div class="storybar" id="storyBar">
       <span class="sb-l">📚 Ready-made stories</span> <a class="sb-print" href="stories/">🖨 Free printables for each story →</a> <a class="sb-print" href="games/">🎮 Games for kids →</a>
-      <div class="sb-chips"><button data-s="mira">Mira and the Rainy Day</button><button data-s="xmas">The First Christmas</button><button data-s="sheep">The Lost Sheep</button><button data-s="gift">The Christmas Gift</button><button data-s="noah">Noah's Ark</button><button data-s="friends">Friends Around the World</button><button data-s="blank">＋ Blank story</button></div>
+      <div class="sb-chips"><button data-s="mira">Mira and the Rainy Day</button><button data-s="xmas">The First Christmas</button><button data-s="sheep">The Lost Sheep</button><button data-s="gift">The Christmas Gift</button><button data-s="noah">Noah's Ark</button><button data-s="friends">Friends Around the World</button><button data-s="puppy">Leo and the Lost Puppy</button><button data-s="pip">Pip Learns to Fly</button><button data-s="world">Mira's Trip Around the World</button><button data-s="sorry">Leo Says Sorry</button><button data-s="creation">God Made the World</button><button data-s="blank">＋ Blank story</button></div>
       <div class="sb-confirm" id="sbConfirm" hidden><span>Replace your current story with <b id="sbName"></b>?</span><button class="btn primary sm" id="sbYes">Load it</button><button class="btn sm" id="sbNo">Cancel</button></div>
       <div class="sb-backup">
         <span class="sb-l" style="margin:0">💾 Keep your story safe</span>
@@ -466,6 +466,71 @@ function noahsArk(){return withVo('noah',[
  {bg:'ark-hill',cam:'out',text:'Everyone came out onto dry land. God put a rainbow in the sky as a promise. "Every time you see a rainbow, remember: God keeps His promises."',dur:11,
   chars:[ch('noah-praying',230,715,300),ch('wife-talking',420,715,360),ch('noah-family',760,718,210),ch('lions',1090,720,150),ch('rabbits',1150,720,95)]},
 ]);}
+// MORE-STORIES (made by tools/stories/more_stories.py)
+function leoPuppy(){return withVo('lost-puppy',[
+ {bg:'village-park',cam:'in',title:'Leo and the Lost Puppy',text:'',dur:4,chars:[ch('leo-wave',520,715,330),ch('biscuit-sitting',800,718,190)]},
+ {bg:'village-park',cam:'out',text:'One sunny Saturday, Leo was walking home through the park when he heard a tiny whimper under a bench.',dur:7,chars:[ch('leo-walking',330,715,320,{move:'walk'}),ch('biscuit-sitting',930,718,150)]},
+ {bg:'village-park',cam:'in',text:'It was a fluffy little puppy with a red collar. "Hello, little one," said Leo. "Are you lost?" The puppy wagged its tail.',dur:9,chars:[ch('leo-standing',470,715,330),ch('biscuit-sitting',790,718,200,{flip:true})]},
+ {bg:'village-park',cam:'in',text:'Leo looked all around, but no one was looking for a puppy. The tag on the collar said just one word: Biscuit.',dur:8,chars:[ch('leo-thinking',470,715,330),ch('biscuit-sitting',790,718,200,{flip:true})]},
+ {bg:'sunny-living',cam:'in',text:'"Can we keep him?" Leo asked. "Somebody must be missing him very much," said Dad. "Let\'s help Biscuit find his family."',dur:9,chars:[ch('father-pointing',880,715,440,{flip:true}),ch('leo-standing',450,715,320),ch('biscuit-sitting',640,718,170)]},
+ {bg:'sunny-living',cam:'in',text:'Leo drew a picture of Biscuit and wrote in big letters: FOUND! A little golden puppy named Biscuit. Dad helped him make lots of copies.',dur:10,chars:[ch('leo-reading',720,716,270),ch('biscuit-sleeping',1010,718,150)]},
+ {bg:'town-street',cam:'out',text:'They put the posters up all along the street, on lamp posts and in shop windows. Biscuit trotted ahead, sniffing everything.',dur:9,chars:[ch('father-walking',300,715,430,{move:'walk'}),ch('leo-walking',520,715,320,{move:'walk'}),ch('biscuit-running',860,718,170,{flip:true,move:'walk'})]},
+ {bg:'town-street',cam:'in',text:'The next morning, a grandma came hurrying down the street. "Biscuit! There you are!" It was Grandma Rosa, from the little house at the end of the road.',dur:11,chars:[ch('grandma-wave',330,715,400),ch('biscuit-running',760,718,180,{move:'walk'}),ch('leo-standing',1000,715,320)]},
+ {bg:'town-street',cam:'in',text:'"He slipped out of the gate, and I looked for him all day," said Grandma Rosa. "Thank you for taking such good care of him, Leo."',dur:9,chars:[ch('grandma-standing',420,715,400),ch('biscuit-sitting',620,718,160),ch('leo-wave',850,715,320,{flip:true})]},
+ {bg:'village-park',cam:'out',text:'Leo was a little sad to say goodbye. But Grandma Rosa smiled. "Come and play with Biscuit any time!" And every Saturday after that, he did.',dur:11,chars:[ch('grandma-wave',280,715,390),ch('leo-jump',620,715,330),ch('biscuit-running',930,718,180,{move:'hop'})]},
+ {bg:'village-park',cam:'in',text:'Doing the right thing is not always easy. But it always makes someone\'s heart a little happier.',dur:7,chars:[ch('leo-wave',520,715,330),ch('biscuit-sitting',800,718,190)]},
+]);}
+function pipFly(){return withVo('pip',[
+ {bg:'garden-rainbow',cam:'in',title:'Pip Learns to Fly',text:'',dur:4,chars:[ch('mei-wave',480,715,320),ch('pip-singing',800,560,170)]},
+ {bg:'sunny-bedroom',cam:'in',text:'Every morning, Mei woke up to a happy song. It was Pip, a little blue bird who lived in the apple tree outside her window.',dur:9,chars:[ch('mei-standing',420,715,320),ch('pip-singing',880,430,150)]},
+ {bg:'garden-rainbow',cam:'in',text:'Pip could sing beautifully. But there was one thing Pip could not do yet. Pip could not fly.',dur:7,chars:[ch('mei-standing',430,715,320),ch('pip-singing',780,712,140,{flip:true})]},
+ {bg:'garden-rainbow',cam:'in',text:'Pip flapped his wings, hopped to the edge of a flowerpot, and tumbled into the grass. "Oh no," peeped Pip. "I will never fly."',dur:9,chars:[ch('mei-surprised',430,715,320),ch('pip-flying',800,690,150,{move:'hop'})]},
+ {bg:'garden-rainbow',cam:'in',text:'"Everyone falls when they\'re learning," said Mei. "When I learned to ride my bike, I fell lots of times. You just have to try again."',dur:9,chars:[ch('mei-standing',480,715,320),ch('pip-singing',800,712,140,{flip:true})]},
+ {bg:'village-park',cam:'out',text:'So Pip tried again. Flap, flap, hop! He flew up to a low branch. Then he wobbled, slipped, and landed on the bench.',dur:9,chars:[ch('mei-walking',330,715,310,{move:'walk'}),ch('pip-flying',820,560,140,{move:'hop'})]},
+ {bg:'village-park',cam:'in',text:'Pip tried again, and again, and again. Mei cheered every time. "You\'re getting higher, Pip! Keep going!"',dur:8,chars:[ch('mei-wave',420,715,320),ch('pip-flying',820,430,150,{move:'hop'})]},
+ {bg:'forest-path',cam:'out',text:'Then one windy afternoon, Pip took a deep breath and spread his wings wide. Flap, flap, flap! He was flying! Over the flowers, over the fence, up to the very top of the tree!',dur:13,chars:[ch('mei-surprised',380,715,310),ch('pip-flying',880,250,170,{move:'hop'})]},
+ {bg:'garden-rainbow',cam:'in',text:'"I did it, Mei! I\'m flying!" sang Pip. Mei jumped and clapped. "I knew you could do it!"',dur:6,chars:[ch('mei-wave',450,715,320),ch('pip-flying',820,330,170,{move:'hop'})]},
+ {bg:'sunny-bedroom',cam:'in',text:'From then on, Pip\'s morning song was the happiest of all. And whenever something felt hard, Mei remembered Pip: just try again.',dur:9,chars:[ch('mei-teddy',460,712,270),ch('pip-singing',880,430,150)]},
+]);}
+function miraWorld(){return withVo('mira-world',[
+ {bg:'reading-nook',cam:'in',title:'Mira\'s Trip Around the World',text:'',dur:4,chars:[ch('mira-wave-happy',520,715,320),ch('mochi-sitting',790,712,150)]},
+ {bg:'reading-nook',cam:'in',text:'Mira opened the old red book again. On the very first page was a map of the whole world. "Where shall we go today, Mochi?" she asked.',dur:10,chars:[ch('mira-reading',460,712,290),ch('mochi-book',800,712,150)]},
+ {bg:'clip-sakura-river',cam:'in',text:'Mira closed her eyes and imagined Japan! Pink cherry blossoms floated down the river. In Japan, people say "Konnichiwa!" to say hello.',dur:11,chars:[ch('mira-wave-happy',480,715,320),ch('mochi-sitting',740,712,140)]},
+ {bg:'clip-irish-cottage',cam:'out',text:'Next, Ireland! Green hills rolled all the way to the sea, and a little white cottage sat under a rainbow. "Dia duit!" means hello in Irish.',dur:11,chars:[ch('mira-walking',380,715,310,{move:'walk'}),ch('mochi-walking',640,712,130,{move:'walk'})]},
+ {bg:'clip-med-steps',cam:'in',text:'Then on to Greece, with white houses, blue doors and bright pink flowers by the sparkling sea. "Yassou!" the people say.',dur:9,chars:[ch('mira-pointing',560,715,320),ch('mochi-sitting',820,712,140)]},
+ {bg:'clip-diwali-temple',cam:'in',text:'In India, Mira saw rows of little lamps glowing for Diwali, the festival of lights. "Namaste!" she said, with her hands together.',dur:10,chars:[ch('mira-wave-smile',540,715,320),ch('mochi-sitting',800,712,140)]},
+ {bg:'clip-alpine-christmas',cam:'in',text:'Brr! In Switzerland, snow covered the mountain village, and the windows glowed warm and gold. "Grüezi!" said Mira. That means hello in Swiss German.',dur:12,chars:[ch('mira-jumping',560,715,330),ch('mochi-meow',820,712,140)]},
+ {bg:'sunny-beach',cam:'out',text:'Last of all, a sunny beach in the Philippines, with palm trees, soft white sand and clear blue water. "Kumusta!" Mira called to the waves.',dur:11,chars:[ch('mira-wave-happy',520,715,320),ch('mochi-walking',780,712,130,{move:'walk'})]},
+ {bg:'reading-nook',cam:'in',text:'Meow! Mochi tapped her nose with a soft paw. Mira opened her eyes. She was back in her cozy reading chair, with the map still open on her lap.',dur:11,chars:[ch('mira-surprised',460,712,290),ch('mochi-meow',780,712,150)]},
+ {bg:'reading-nook',cam:'out',text:'The world is big and wonderful, and full of friends to meet. And with a book, you can visit it all from your own home. Where would you go?',dur:9,chars:[ch('mira-reading',460,712,290),ch('mochi-sleeping',800,716,110)]},
+]);}
+function leoSorry(){return withVo('leo-sorry',[
+ {bg:'playground',cam:'in',title:'Leo Says Sorry',text:'',dur:4,chars:[ch('leo-standing',600,715,330)]},
+ {bg:'school-gate',cam:'out',text:'Leo loved recess. As soon as the bell rang, he was always the very first one out the door.',dur:7,chars:[ch('leo-jump',600,715,330,{move:'hop'})]},
+ {bg:'playground',cam:'in',text:'One day, Mei brought her favorite teddy bear to school for Show and Tell. At recess, she sat by the slide, hugging it tight.',dur:9,chars:[ch('mei-teddy',760,712,260)]},
+ {bg:'playground',cam:'out',text:'Leo was racing his friends to the slide. "Out of the way!" he shouted, running fast without looking where he was going.',dur:9,chars:[ch('leo-walking',300,715,320,{move:'walk'}),ch('mei-teddy',900,712,250)]},
+ {bg:'playground',cam:'in',text:'Bump! Leo crashed right into Mei. Her teddy flew out of her arms and landed with a splash in a muddy puddle.',dur:8,chars:[ch('leo-standing',440,715,320),ch('mei-surprised',800,715,320)]},
+ {bg:'playground',cam:'in',text:'Mei started to cry. Leo felt a funny, heavy feeling in his tummy. But the slide was waiting, so he ran off without a word.',dur:10,chars:[ch('mei-surprised',420,715,320),ch('leo-walking',880,715,320,{move:'walk'})]},
+ {bg:'bright-classroom',cam:'in',text:'Back in class, Mr. Lee noticed that Leo looked sad. "Is something wrong, Leo?" he asked kindly.',dur:7,chars:[ch('teacher-explaining',820,715,450,{flip:true}),ch('leo-thinking',430,715,320)]},
+ {bg:'bright-classroom',cam:'in',text:'Leo told him what happened. "Everyone makes mistakes," said Mr. Lee. "But when we hurt someone, we can try to make it right. What could you do?"',dur:10,chars:[ch('teacher-pointing',820,715,450,{flip:true}),ch('leo-thinking',430,715,320)]},
+ {bg:'bright-classroom',cam:'in',text:'Leo walked over to Mei. "I\'m sorry I bumped you and didn\'t stop," he said. "Can I help clean your teddy?" Mei sniffed, and then she smiled.',dur:10,chars:[ch('leo-standing',450,715,320),ch('mei-standing',800,715,320,{flip:true})]},
+ {bg:'playground',cam:'out',text:'Together they washed the teddy and dried it in the sun. Then they went down the slide together, laughing all the way.',dur:8,chars:[ch('mei-teddy',420,712,250),ch('leo-jump',800,715,330,{move:'hop'})]},
+ {bg:'playground',cam:'in',text:'Saying sorry can feel hard. But a kind "I\'m sorry" can turn a sad day into a happy one.',dur:7,chars:[ch('leo-wave',470,715,330),ch('mei-wave',780,715,320,{flip:true})]},
+]);}
+function creationStory(){return withVo('creation',[
+ {bg:'garden-rainbow',cam:'in',title:'God Made the World',text:'A story from the Bible.',dur:4,chars:[ch('dove',640,330,200)]},
+ {bg:'clip-starry-lake',cam:'in',text:'In the beginning, there was nothing at all, only darkness. Then God said, "Let there be light!" And there was light. That was the very first day.',dur:10,chars:[]},
+ {bg:'clip-sunset-cove',cam:'out',text:'On the second day, God made the sky, wide and high. On the third day, God gathered the water into seas and made dry land appear.',dur:10,chars:[]},
+ {bg:'forest-path',cam:'in',text:'Then God made plants grow all over the land: tall trees, soft green grass, and flowers of every color, with fruits and seeds of every kind.',dur:11,chars:[]},
+ {bg:'clip-starry-lake',cam:'out',text:'On the fourth day, God made the sun to shine in the daytime, and the moon and the stars to shine at night.',dur:8,chars:[]},
+ {bg:'sunny-beach',cam:'in',text:'On the fifth day, God filled the sea with fish and the sky with birds. Tweet, tweet! sang the little birds.',dur:8,chars:[ch('pip-flying',420,300,160,{move:'hop'}),ch('dove',880,250,170)]},
+ {bg:'pasture',cam:'in',text:'On the sixth day, God made all the animals: tall giraffes and stripy zebras, and great big elephants.',dur:8,chars:[ch('giraffes',300,718,250),ch('zebras',640,718,190),ch('elephants',990,718,200)]},
+ {bg:'farm',cam:'in',text:'Lions that roar, sheep that say baa, and little rabbits that hop, hop, hop!',dur:6,chars:[ch('lions',330,720,170),ch('sheep-pair',700,718,160),ch('rabbits',1000,720,120)]},
+ {bg:'garden-rainbow',cam:'in',text:'Then God made people, in His own image, to love Him and to take care of everything He had made.',dur:7,chars:[ch('kids-hands',640,715,300)]},
+ {bg:'garden-rainbow',cam:'out',text:'God looked at everything He had made, and it was very good! And on the seventh day, God rested.',dur:7,chars:[ch('sheep-pair',360,718,150),ch('dove',640,280,170),ch('rabbits',930,720,110)]},
+ {bg:'village-park',cam:'in',text:'So when you see the bright sun, a pretty flower or a little bird, remember: God made them all. And God made you, too!',dur:8,chars:[ch('kids-wave',640,715,320)]},
+]);}
+// /MORE-STORIES
 function friendsWorld(){return withVo('friends',[
  {bg:'classroom-map',cam:'in',title:'Friends Around the World',text:'',dur:4,chars:[ch('kids-wave',640,715,310)]},
  {bg:'school-gate',cam:'in',text:"It was Amara's first day at a new school. Her family had just moved from Nigeria, and she didn't know anyone yet.",dur:8,chars:[ch('amara-shy',640,715,340)]},
@@ -478,7 +543,7 @@ function friendsWorld(){return withVo('friends',[
  {bg:'school-lunch',cam:'in',text:'Everyone wanted to try it! "This is delicious!" said Paolo. At lunch, they shared all the food, and Amara laughed for the first time all week.',dur:10,chars:[ch('kids-lunch',640,720,340,{move:'still'})]},
  {bg:'playground',cam:'out',text:'We come from different places, but a smile means hello everywhere. And that is how Amara found friends from around the world.',dur:9,chars:[ch('kids-hands',640,715,320)]},
 ]);}
-const STORIES={mira:{name:'Mira and the Rainy Day',build:sample},xmas:{name:'The First Christmas',build:firstChristmas},sheep:{name:'The Lost Sheep',build:lostSheep},gift:{name:'The Christmas Gift',build:christmasGift},noah:{name:"Noah's Ark",build:noahsArk},friends:{name:'Friends Around the World',build:friendsWorld},
+const STORIES={mira:{name:'Mira and the Rainy Day',build:sample},xmas:{name:'The First Christmas',build:firstChristmas},sheep:{name:'The Lost Sheep',build:lostSheep},gift:{name:'The Christmas Gift',build:christmasGift},noah:{name:"Noah's Ark",build:noahsArk},friends:{name:'Friends Around the World',build:friendsWorld},puppy:{name:'Leo and the Lost Puppy',build:leoPuppy},pip:{name:'Pip Learns to Fly',build:pipFly},world:{name:'Mira\'s Trip Around the World',build:miraWorld},sorry:{name:'Leo Says Sorry',build:leoSorry},creation:{name:'God Made the World',build:creationStory},
  blank:{name:'a blank story',build:()=>[{bg:'reading-nook',cam:'in',title:'My Story',text:'',dur:5,chars:[]}]}};
 let S=sample(), cur=0, sel=null;
 
