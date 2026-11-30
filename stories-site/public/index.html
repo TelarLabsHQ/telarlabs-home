@@ -330,7 +330,7 @@ input[type=text]{width:100%;background:var(--bg);color:var(--fg);border:1px soli
 (function(){
 const W=1280,H=720,FPS=30,TAU=Math.PI*2;
 const A='assets/';
-const BGS=[['#','Story places'],['reading-nook','Reading nook'],['library','Library corner'],['kitchen','Kitchen'],['garden-rainbow','Garden & rainbow'],['village-park','Village park'],['rosa-cottage','Cottage & garden gate'],['apple-tree-garden','Apple tree garden'],['muddy-playground','Playground after rain'],['muddy-puddle','Muddy puddle'],['first-light','First light'],['sun-moon-stars','Sun, moon & stars'],['ocean-fish','Under the sea'],['garden-eden','Garden with river'],['sea-and-land','Sea & green hills'],['new-land','Meadow with fruit trees'],['adam-eve','Adam & Eve in the garden'],
+const BGS=[['#','Story places'],['reading-nook','Reading nook'],['library','Library corner'],['kitchen','Kitchen'],['garden-rainbow','Garden & rainbow'],['village-park','Village park'],['rosa-cottage','Cottage & garden gate'],['apple-tree-garden','Apple tree garden'],['muddy-playground','Playground after rain'],['muddy-puddle','Muddy puddle'],['first-light','First light'],['sun-moon-stars','Sun, moon & stars'],['ocean-fish','Under the sea'],['garden-eden','Garden with river'],['sea-and-land','Sea & green hills'],['new-land','Meadow with fruit trees'],['adam-eve','Adam & Eve in the garden'],['school-playground-sunny','School playground (sunny)'],['school-playground-wet','School playground after rain'],
  ['nazareth-house','House in Nazareth'],['road-bethlehem','Road to Bethlehem'],['bethlehem-street','Bethlehem street'],['stable','Inside the stable'],['fields-night','Fields at night'],['stable-star','Stable & star'],
  ['pasture','Green pasture'],['ravine-dusk','Rocky hills at sunset'],['ravine-night','Rocky hills at night'],['village-night','Village at night'],
  ['snowy-street','Snowy street'],['lily-bedroom','Cozy bedroom'],['toy-shop','Toy shop'],['gift-kitchen','Christmas kitchen'],['ben-door','Front door in snow'],['ben-living','Living room & fireplace'],
@@ -505,17 +505,17 @@ function miraWorld(){return withVo('mira-world',[
  {bg:'reading-nook',cam:'out',text:'The world is big and wonderful, and full of friends to meet. And with a book, you can visit it all from your own home. Where would you go?',dur:9,chars:[ch('mira-reading',460,712,290),ch('mochi-sleeping',800,716,110)]},
 ]);}
 function leoSorry(){return withVo('leo-sorry',[
- {bg:'playground',cam:'in',title:'Leo Says Sorry',text:'',dur:4,chars:[ch('leo-standing',600,715,330)]},
+ {bg:'school-playground-sunny',cam:'in',title:'Leo Says Sorry',text:'',dur:4,chars:[ch('leo-standing',600,715,330)]},
  {bg:'school-gate',cam:'out',text:'Leo loved recess. As soon as the bell rang, he was always the very first one out the door.',dur:7,chars:[ch('leo-jump',600,715,330,{move:'hop'})]},
- {bg:'muddy-playground',cam:'in',text:'One day, Mei brought her favorite teddy bear to school for Show and Tell. At recess, she sat by the slide, hugging it tight.',dur:9,chars:[ch('mei-teddy',760,712,260)]},
- {bg:'muddy-playground',cam:'out',text:'Leo was racing his friends to the slide. "Out of the way!" he shouted, running fast without looking where he was going.',dur:9,chars:[ch('leo-walking',300,715,320,{move:'walk'}),ch('mei-teddy',900,712,250)]},
- {bg:'muddy-puddle',cam:'in',text:'Bump! Leo crashed right into Mei. Her teddy flew out of her arms and landed with a splash in a muddy puddle.',dur:8,chars:[ch('leo-standing',440,715,320),ch('mei-surprised',800,715,320)]},
- {bg:'muddy-playground',cam:'in',text:'Mei started to cry. Leo felt a funny, heavy feeling in his tummy. But the slide was waiting, so he ran off without a word.',dur:10,chars:[ch('mei-surprised',420,715,320),ch('leo-walking',880,715,320,{move:'walk'})]},
+ {bg:'school-playground-wet',cam:'in',text:'One day, Mei brought her favorite teddy bear to school for Show and Tell. At recess, she sat by the slide, hugging it tight.',dur:9,chars:[ch('mei-teddy',760,712,260)]},
+ {bg:'school-playground-wet',cam:'out',text:'Leo was racing his friends to the slide. "Out of the way!" he shouted, running fast without looking where he was going.',dur:9,chars:[ch('leo-walking',300,715,320,{move:'walk'}),ch('mei-teddy',900,712,250)]},
+ {bg:'school-playground-wet',cam:'in',text:'Bump! Leo crashed right into Mei. Her teddy flew out of her arms and landed with a splash in a muddy puddle.',dur:8,chars:[ch('leo-standing',440,715,320),ch('mei-surprised',800,715,320)]},
+ {bg:'school-playground-wet',cam:'in',text:'Mei started to cry. Leo felt a funny, heavy feeling in his tummy. But the slide was waiting, so he ran off without a word.',dur:10,chars:[ch('mei-surprised',420,715,320),ch('leo-walking',880,715,320,{move:'walk'})]},
  {bg:'bright-classroom',cam:'in',text:'Back in class, Mr. Lee noticed that Leo looked sad. "Is something wrong, Leo?" he asked kindly.',dur:7,chars:[ch('teacher-explaining',820,715,450,{flip:true}),ch('leo-thinking',430,715,320)]},
  {bg:'bright-classroom',cam:'in',text:'Leo told him what happened. "Everyone makes mistakes," said Mr. Lee. "But when we hurt someone, we can try to make it right. What could you do?"',dur:10,chars:[ch('teacher-pointing',820,715,450,{flip:true}),ch('leo-thinking',430,715,320)]},
  {bg:'bright-classroom',cam:'in',text:'Leo walked over to Mei. "I\'m sorry I bumped you and didn\'t stop," he said. "Can I help clean your teddy?" Mei sniffed, and then she smiled.',dur:10,chars:[ch('leo-standing',450,715,320),ch('mei-standing',800,715,320,{flip:true})]},
- {bg:'playground',cam:'out',text:'Together they washed the teddy and dried it in the sun. Then they went down the slide together, laughing all the way.',dur:8,chars:[ch('mei-teddy',420,712,250),ch('leo-jump',800,715,330,{move:'hop'})]},
- {bg:'playground',cam:'in',text:'Saying sorry can feel hard. But a kind "I\'m sorry" can turn a sad day into a happy one.',dur:7,chars:[ch('leo-wave',470,715,330),ch('mei-wave',780,715,320,{flip:true})]},
+ {bg:'school-playground-sunny',cam:'out',text:'Together they washed the teddy and dried it in the sun. Then they went down the slide together, laughing all the way.',dur:8,chars:[ch('mei-teddy',420,712,250),ch('leo-jump',800,715,330,{move:'hop'})]},
+ {bg:'school-playground-sunny',cam:'in',text:'Saying sorry can feel hard. But a kind "I\'m sorry" can turn a sad day into a happy one.',dur:7,chars:[ch('leo-wave',470,715,330),ch('mei-wave',780,715,320,{flip:true})]},
 ]);}
 function creationStory(){return withVo('creation',[
  {bg:'garden-eden',cam:'in',title:'God Made the World',text:'A story from the Bible.',dur:4,chars:[ch('dove',640,330,200)]},

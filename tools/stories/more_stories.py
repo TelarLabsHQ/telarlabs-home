@@ -51,17 +51,17 @@ S['world'] = ("Mira's Trip Around the World", 'mira-world', 'miraWorld', [
  ('reading-nook', 'out', '', 'The world is big and wonderful, and full of friends to meet. And with a book, you can visit it all from your own home. Where would you go?', "ch('mira-reading',460,712,290),ch('mochi-sleeping',800,716,110)"),
 ])
 S['sorry'] = ('Leo Says Sorry', 'leo-sorry', 'leoSorry', [
- ('playground', 'in', 'Leo Says Sorry', '', "ch('leo-standing',600,715,330)"),
+ ('school-playground-sunny', 'in', 'Leo Says Sorry', '', "ch('leo-standing',600,715,330)"),
  ('school-gate', 'out', '', 'Leo loved recess. As soon as the bell rang, he was always the very first one out the door.', "ch('leo-jump',600,715,330,{move:'hop'})"),
- ('muddy-playground', 'in', '', 'One day, Mei brought her favorite teddy bear to school for Show and Tell. At recess, she sat by the slide, hugging it tight.', "ch('mei-teddy',760,712,260)"),
- ('muddy-playground', 'out', '', 'Leo was racing his friends to the slide. "Out of the way!" he shouted, running fast without looking where he was going.', "ch('leo-walking',300,715,320,{move:'walk'}),ch('mei-teddy',900,712,250)"),
- ('muddy-puddle', 'in', '', 'Bump! Leo crashed right into Mei. Her teddy flew out of her arms and landed with a splash in a muddy puddle.', "ch('leo-standing',440,715,320),ch('mei-surprised',800,715,320)"),
- ('muddy-playground', 'in', '', 'Mei started to cry. Leo felt a funny, heavy feeling in his tummy. But the slide was waiting, so he ran off without a word.', "ch('mei-surprised',420,715,320),ch('leo-walking',880,715,320,{move:'walk'})"),
+ ('school-playground-wet', 'in', '', 'One day, Mei brought her favorite teddy bear to school for Show and Tell. At recess, she sat by the slide, hugging it tight.', "ch('mei-teddy',760,712,260)"),
+ ('school-playground-wet', 'out', '', 'Leo was racing his friends to the slide. "Out of the way!" he shouted, running fast without looking where he was going.', "ch('leo-walking',300,715,320,{move:'walk'}),ch('mei-teddy',900,712,250)"),
+ ('school-playground-wet', 'in', '', 'Bump! Leo crashed right into Mei. Her teddy flew out of her arms and landed with a splash in a muddy puddle.', "ch('leo-standing',440,715,320),ch('mei-surprised',800,715,320)"),
+ ('school-playground-wet', 'in', '', 'Mei started to cry. Leo felt a funny, heavy feeling in his tummy. But the slide was waiting, so he ran off without a word.', "ch('mei-surprised',420,715,320),ch('leo-walking',880,715,320,{move:'walk'})"),
  ('bright-classroom', 'in', '', 'Back in class, Mr. Lee noticed that Leo looked sad. "Is something wrong, Leo?" he asked kindly.', "ch('teacher-explaining',820,715,450,{flip:true}),ch('leo-thinking',430,715,320)"),
  ('bright-classroom', 'in', '', 'Leo told him what happened. "Everyone makes mistakes," said Mr. Lee. "But when we hurt someone, we can try to make it right. What could you do?"', "ch('teacher-pointing',820,715,450,{flip:true}),ch('leo-thinking',430,715,320)"),
  ('bright-classroom', 'in', '', 'Leo walked over to Mei. "I\'m sorry I bumped you and didn\'t stop," he said. "Can I help clean your teddy?" Mei sniffed, and then she smiled.', "ch('leo-standing',450,715,320),ch('mei-standing',800,715,320,{flip:true})"),
- ('playground', 'out', '', 'Together they washed the teddy and dried it in the sun. Then they went down the slide together, laughing all the way.', "ch('mei-teddy',420,712,250),ch('leo-jump',800,715,330,{move:'hop'})"),
- ('playground', 'in', '', 'Saying sorry can feel hard. But a kind "I\'m sorry" can turn a sad day into a happy one.', "ch('leo-wave',470,715,330),ch('mei-wave',780,715,320,{flip:true})"),
+ ('school-playground-sunny', 'out', '', 'Together they washed the teddy and dried it in the sun. Then they went down the slide together, laughing all the way.', "ch('mei-teddy',420,712,250),ch('leo-jump',800,715,330,{move:'hop'})"),
+ ('school-playground-sunny', 'in', '', 'Saying sorry can feel hard. But a kind "I\'m sorry" can turn a sad day into a happy one.', "ch('leo-wave',470,715,330),ch('mei-wave',780,715,320,{flip:true})"),
 ])
 S['creation'] = ('God Made the World', 'creation', 'creationStory', [
  ('garden-eden', 'in', 'God Made the World', 'A story from the Bible.', "ch('dove',640,330,200)"),
