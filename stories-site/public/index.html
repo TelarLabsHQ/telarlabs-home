@@ -330,7 +330,7 @@ input[type=text]{width:100%;background:var(--bg);color:var(--fg);border:1px soli
 (function(){
 const W=1280,H=720,FPS=30,TAU=Math.PI*2;
 const A='assets/';
-const BGS=[['#','Story places'],['reading-nook','Reading nook'],['library','Library corner'],['kitchen','Kitchen'],['garden-rainbow','Garden & rainbow'],['village-park','Village park'],['rosa-cottage','Cottage & garden gate'],['apple-tree-garden','Apple tree garden'],['muddy-playground','Playground after rain'],['muddy-puddle','Muddy puddle'],['first-light','First light'],['sun-moon-stars','Sun, moon & stars'],['ocean-fish','Under the sea'],['garden-eden','Garden with river'],
+const BGS=[['#','Story places'],['reading-nook','Reading nook'],['library','Library corner'],['kitchen','Kitchen'],['garden-rainbow','Garden & rainbow'],['village-park','Village park'],['rosa-cottage','Cottage & garden gate'],['apple-tree-garden','Apple tree garden'],['muddy-playground','Playground after rain'],['muddy-puddle','Muddy puddle'],['first-light','First light'],['sun-moon-stars','Sun, moon & stars'],['ocean-fish','Under the sea'],['garden-eden','Garden with river'],['sea-and-land','Sea & green hills'],['new-land','Meadow with fruit trees'],['adam-eve','Adam & Eve in the garden'],
  ['nazareth-house','House in Nazareth'],['road-bethlehem','Road to Bethlehem'],['bethlehem-street','Bethlehem street'],['stable','Inside the stable'],['fields-night','Fields at night'],['stable-star','Stable & star'],
  ['pasture','Green pasture'],['ravine-dusk','Rocky hills at sunset'],['ravine-night','Rocky hills at night'],['village-night','Village at night'],
  ['snowy-street','Snowy street'],['lily-bedroom','Cozy bedroom'],['toy-shop','Toy shop'],['gift-kitchen','Christmas kitchen'],['ben-door','Front door in snow'],['ben-living','Living room & fireplace'],
@@ -520,13 +520,13 @@ function leoSorry(){return withVo('leo-sorry',[
 function creationStory(){return withVo('creation',[
  {bg:'garden-eden',cam:'in',title:'God Made the World',text:'A story from the Bible.',dur:4,chars:[ch('dove',640,330,200)]},
  {bg:'first-light',cam:'in',text:'In the beginning, there was nothing at all, only darkness. Then God said, "Let there be light!" And there was light. That was the very first day.',dur:10,chars:[]},
- {bg:'clip-sunset-cove',cam:'out',text:'On the second day, God made the sky, wide and high. On the third day, God gathered the water into seas and made dry land appear.',dur:10,chars:[]},
- {bg:'forest-path',cam:'in',text:'Then God made plants grow all over the land: tall trees, soft green grass, and flowers of every color, with fruits and seeds of every kind.',dur:11,chars:[]},
+ {bg:'sea-and-land',cam:'out',text:'On the second day, God made the sky, wide and high. On the third day, God gathered the water into seas and made dry land appear.',dur:10,chars:[]},
+ {bg:'new-land',cam:'in',text:'Then God made plants grow all over the land: tall trees, soft green grass, and flowers of every color, with fruits and seeds of every kind.',dur:11,chars:[]},
  {bg:'sun-moon-stars',cam:'out',text:'On the fourth day, God made the sun to shine in the daytime, and the moon and the stars to shine at night.',dur:8,chars:[]},
  {bg:'ocean-fish',cam:'in',text:'On the fifth day, God filled the sea with fish, turtles and great big whales. And He filled the sky with birds that sing, tweet, tweet!',dur:10,chars:[]},
  {bg:'pasture',cam:'in',text:'On the sixth day, God made all the animals: tall giraffes and stripy zebras, and great big elephants.',dur:8,chars:[ch('giraffes',300,718,250),ch('zebras',640,718,190),ch('elephants',990,718,200)]},
- {bg:'farm',cam:'in',text:'Lions that roar, sheep that say baa, and little rabbits that hop, hop, hop!',dur:6,chars:[ch('lions',330,720,170),ch('sheep-pair',700,718,160),ch('rabbits',1000,720,120)]},
- {bg:'garden-eden',cam:'in',text:'Then God made people, in His own image, to love Him and to take care of everything He had made.',dur:7,chars:[ch('kids-hands',640,715,300)]},
+ {bg:'new-land',cam:'in',text:'Lions that roar, sheep that say baa, and little rabbits that hop, hop, hop!',dur:6,chars:[ch('lions',330,720,170),ch('sheep-pair',700,718,160),ch('rabbits',1000,720,120)]},
+ {bg:'adam-eve',cam:'in',text:'Then God made people, in His own image, to love Him and to take care of everything He had made.',dur:7,chars:[]},
  {bg:'garden-eden',cam:'out',text:'God looked at everything He had made, and it was very good! And on the seventh day, God rested.',dur:7,chars:[ch('sheep-pair',360,718,150),ch('dove',640,280,170),ch('rabbits',930,720,110)]},
  {bg:'village-park',cam:'in',text:'So when you see the bright sun, a pretty flower or a little bird, remember: God made them all. And God made you, too!',dur:8,chars:[ch('kids-wave',640,715,320)]},
 ]);}

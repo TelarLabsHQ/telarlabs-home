@@ -66,13 +66,13 @@ S['sorry'] = ('Leo Says Sorry', 'leo-sorry', 'leoSorry', [
 S['creation'] = ('God Made the World', 'creation', 'creationStory', [
  ('garden-eden', 'in', 'God Made the World', 'A story from the Bible.', "ch('dove',640,330,200)"),
  ('first-light', 'in', '', 'In the beginning, there was nothing at all, only darkness. Then God said, "Let there be light!" And there was light. That was the very first day.', ''),
- ('clip-sunset-cove', 'out', '', 'On the second day, God made the sky, wide and high. On the third day, God gathered the water into seas and made dry land appear.', ''),
- ('forest-path', 'in', '', 'Then God made plants grow all over the land: tall trees, soft green grass, and flowers of every color, with fruits and seeds of every kind.', ''),
+ ('sea-and-land', 'out', '', 'On the second day, God made the sky, wide and high. On the third day, God gathered the water into seas and made dry land appear.', ''),
+ ('new-land', 'in', '', 'Then God made plants grow all over the land: tall trees, soft green grass, and flowers of every color, with fruits and seeds of every kind.', ''),
  ('sun-moon-stars', 'out', '', 'On the fourth day, God made the sun to shine in the daytime, and the moon and the stars to shine at night.', ''),
  ('ocean-fish', 'in', '', 'On the fifth day, God filled the sea with fish, turtles and great big whales. And He filled the sky with birds that sing, tweet, tweet!', ''),
  ('pasture', 'in', '', 'On the sixth day, God made all the animals: tall giraffes and stripy zebras, and great big elephants.', "ch('giraffes',300,718,250),ch('zebras',640,718,190),ch('elephants',990,718,200)"),
- ('farm', 'in', '', 'Lions that roar, sheep that say baa, and little rabbits that hop, hop, hop!', "ch('lions',330,720,170),ch('sheep-pair',700,718,160),ch('rabbits',1000,720,120)"),
- ('garden-eden', 'in', '', 'Then God made people, in His own image, to love Him and to take care of everything He had made.', "ch('kids-hands',640,715,300)"),
+ ('new-land', 'in', '', 'Lions that roar, sheep that say baa, and little rabbits that hop, hop, hop!', "ch('lions',330,720,170),ch('sheep-pair',700,718,160),ch('rabbits',1000,720,120)"),
+ ('adam-eve', 'in', '', 'Then God made people, in His own image, to love Him and to take care of everything He had made.', ""),
  ('garden-eden', 'out', '', 'God looked at everything He had made, and it was very good! And on the seventh day, God rested.', "ch('sheep-pair',360,718,150),ch('dove',640,280,170),ch('rabbits',930,720,110)"),
  ('village-park', 'in', '', 'So when you see the bright sun, a pretty flower or a little bird, remember: God made them all. And God made you, too!', "ch('kids-wave',640,715,320)"),
 ])

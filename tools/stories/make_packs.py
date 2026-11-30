@@ -113,7 +113,7 @@ PACKS = {
    scenes=[('first-light', [], 'Let there be light!'),
            ('ocean-fish', [], 'God fills the sea with fish.'),
            ('pasture', [('giraffes', 300, 718, 250), ('zebras', 640, 718, 190), ('elephants', 990, 718, 200)], 'God makes all the animals.'),
-           ('garden-eden', [('kids-wave', 640, 715, 320)], 'God makes people. God made you!')],
+           ('adam-eve', [], 'God makes the first man and woman.')],
    qs=['What did God make first?', 'What did God make on the fifth day?',
        'Which animal is your favorite? Why?', 'What can we do to take care of God\'s world?'],
    draw='Draw your favorite thing God made', drawsub='A flower, an animal, the ocean, the stars... or YOU!', name='My picture is called'),
