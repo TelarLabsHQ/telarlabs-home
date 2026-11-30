@@ -16,7 +16,7 @@ S = {}
 S['puppy'] = ('Leo and the Lost Puppy', 'lost-puppy', 'leoPuppy', [
  ('village-park', 'in', 'Leo and the Lost Puppy', '', "ch('leo-wave',520,715,330),ch('biscuit-sitting',800,718,137)"),
  ('village-park', 'out', '', 'One sunny Saturday, Leo was walking home through the park when he heard a tiny whimper under a bench.', "ch('leo-walking',330,715,320,{move:'walk'}),ch('biscuit-sitting',930,718,108)"),
- ('village-park', 'in', '', 'It was a fluffy little puppy with a red collar. "Hello, little one," said Leo. "Are you lost?" The puppy wagged its tail.', "ch('leo-standing',470,715,330),ch('biscuit-sitting',790,718,144,{flip:true})"),
+ ('village-park', 'in', '', 'It was a fluffy little puppy with a orange collar. "Hello, little one," said Leo. "Are you lost?" The puppy wagged its tail.', "ch('leo-standing',470,715,330),ch('biscuit-sitting',790,718,144,{flip:true})"),
  ('village-park', 'in', '', 'Leo looked all around, but no one was looking for a puppy. The tag on the collar said just one word: Biscuit.', "ch('leo-thinking',470,715,330),ch('biscuit-sitting',790,718,144,{flip:true})"),
  ('sunny-living', 'in', '', '"Can we keep him?" Leo asked. "Somebody must be missing him very much," said Dad. "Let\'s help Biscuit find his family."', "ch('father-pointing',880,715,440,{flip:true}),ch('leo-standing',450,715,320),ch('biscuit-sitting',640,718,122)"),
  ('sunny-living', 'in', '', 'Leo drew a picture of Biscuit and wrote in big letters: FOUND! A little golden puppy named Biscuit. Dad helped him make lots of copies.', "ch('leo-reading',720,716,270),ch('biscuit-sleeping',1010,718,108)"),
