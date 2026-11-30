@@ -330,7 +330,7 @@ input[type=text]{width:100%;background:var(--bg);color:var(--fg);border:1px soli
 (function(){
 const W=1280,H=720,FPS=30,TAU=Math.PI*2;
 const A='assets/';
-const BGS=[['#','Story places'],['reading-nook','Reading nook'],['library','Library corner'],['kitchen','Kitchen'],['garden-rainbow','Garden & rainbow'],['village-park','Village park'],
+const BGS=[['#','Story places'],['reading-nook','Reading nook'],['library','Library corner'],['kitchen','Kitchen'],['garden-rainbow','Garden & rainbow'],['village-park','Village park'],['rosa-cottage','Cottage & garden gate'],['apple-tree-garden','Apple tree garden'],['muddy-playground','Playground after rain'],['muddy-puddle','Muddy puddle'],['first-light','First light'],['sun-moon-stars','Sun, moon & stars'],['ocean-fish','Under the sea'],['garden-eden','Garden with river'],
  ['nazareth-house','House in Nazareth'],['road-bethlehem','Road to Bethlehem'],['bethlehem-street','Bethlehem street'],['stable','Inside the stable'],['fields-night','Fields at night'],['stable-star','Stable & star'],
  ['pasture','Green pasture'],['ravine-dusk','Rocky hills at sunset'],['ravine-night','Rocky hills at night'],['village-night','Village at night'],
  ['snowy-street','Snowy street'],['lily-bedroom','Cozy bedroom'],['toy-shop','Toy shop'],['gift-kitchen','Christmas kitchen'],['ben-door','Front door in snow'],['ben-living','Living room & fireplace'],
@@ -475,17 +475,17 @@ function leoPuppy(){return withVo('lost-puppy',[
  {bg:'sunny-living',cam:'in',text:'"Can we keep him?" Leo asked. "Somebody must be missing him very much," said Dad. "Let\'s help Biscuit find his family."',dur:9,chars:[ch('father-pointing',880,715,440,{flip:true}),ch('leo-standing',450,715,320),ch('biscuit-sitting',640,718,170)]},
  {bg:'sunny-living',cam:'in',text:'Leo drew a picture of Biscuit and wrote in big letters: FOUND! A little golden puppy named Biscuit. Dad helped him make lots of copies.',dur:10,chars:[ch('leo-reading',720,716,270),ch('biscuit-sleeping',1010,718,150)]},
  {bg:'town-street',cam:'out',text:'They put the posters up all along the street, on lamp posts and in shop windows. Biscuit trotted ahead, sniffing everything.',dur:9,chars:[ch('father-walking',300,715,430,{move:'walk'}),ch('leo-walking',520,715,320,{move:'walk'}),ch('biscuit-running',860,718,170,{flip:true,move:'walk'})]},
- {bg:'town-street',cam:'in',text:'The next morning, a grandma came hurrying down the street. "Biscuit! There you are!" It was Grandma Rosa, from the little house at the end of the road.',dur:11,chars:[ch('grandma-wave',330,715,400),ch('biscuit-running',760,718,180,{move:'walk'}),ch('leo-standing',1000,715,320)]},
- {bg:'town-street',cam:'in',text:'"He slipped out of the gate, and I looked for him all day," said Grandma Rosa. "Thank you for taking such good care of him, Leo."',dur:9,chars:[ch('grandma-standing',420,715,400),ch('biscuit-sitting',620,718,160),ch('leo-wave',850,715,320,{flip:true})]},
+ {bg:'rosa-cottage',cam:'in',text:'The next morning, a grandma came hurrying down the street. "Biscuit! There you are!" It was Grandma Rosa, from the little house at the end of the road.',dur:11,chars:[ch('grandma-wave',330,715,400),ch('biscuit-running',760,718,180,{move:'walk'}),ch('leo-standing',1000,715,320)]},
+ {bg:'rosa-cottage',cam:'in',text:'"He slipped out of the gate, and I looked for him all day," said Grandma Rosa. "Thank you for taking such good care of him, Leo."',dur:9,chars:[ch('grandma-standing',420,715,400),ch('biscuit-sitting',620,718,160),ch('leo-wave',850,715,320,{flip:true})]},
  {bg:'village-park',cam:'out',text:'Leo was a little sad to say goodbye. But Grandma Rosa smiled. "Come and play with Biscuit any time!" And every Saturday after that, he did.',dur:11,chars:[ch('grandma-wave',280,715,390),ch('leo-jump',620,715,330),ch('biscuit-running',930,718,180,{move:'hop'})]},
  {bg:'village-park',cam:'in',text:'Doing the right thing is not always easy. But it always makes someone\'s heart a little happier.',dur:7,chars:[ch('leo-wave',520,715,330),ch('biscuit-sitting',800,718,190)]},
 ]);}
 function pipFly(){return withVo('pip',[
  {bg:'garden-rainbow',cam:'in',title:'Pip Learns to Fly',text:'',dur:4,chars:[ch('mei-wave',480,715,320),ch('pip-singing',800,560,170)]},
  {bg:'sunny-bedroom',cam:'in',text:'Every morning, Mei woke up to a happy song. It was Pip, a little blue bird who lived in the apple tree outside her window.',dur:9,chars:[ch('mei-standing',420,715,320),ch('pip-singing',880,430,150)]},
- {bg:'garden-rainbow',cam:'in',text:'Pip could sing beautifully. But there was one thing Pip could not do yet. Pip could not fly.',dur:7,chars:[ch('mei-standing',430,715,320),ch('pip-singing',780,712,140,{flip:true})]},
- {bg:'garden-rainbow',cam:'in',text:'Pip flapped his wings, hopped to the edge of a flowerpot, and tumbled into the grass. "Oh no," peeped Pip. "I will never fly."',dur:9,chars:[ch('mei-surprised',430,715,320),ch('pip-flying',800,690,150,{move:'hop'})]},
- {bg:'garden-rainbow',cam:'in',text:'"Everyone falls when they\'re learning," said Mei. "When I learned to ride my bike, I fell lots of times. You just have to try again."',dur:9,chars:[ch('mei-standing',480,715,320),ch('pip-singing',800,712,140,{flip:true})]},
+ {bg:'apple-tree-garden',cam:'in',text:'Pip could sing beautifully. But there was one thing Pip could not do yet. Pip could not fly.',dur:7,chars:[ch('mei-standing',430,715,320),ch('pip-singing',780,712,140,{flip:true})]},
+ {bg:'apple-tree-garden',cam:'in',text:'Pip flapped his wings, hopped to the edge of a flowerpot, and tumbled into the grass. "Oh no," peeped Pip. "I will never fly."',dur:9,chars:[ch('mei-surprised',430,715,320),ch('pip-flying',800,690,150,{move:'hop'})]},
+ {bg:'apple-tree-garden',cam:'in',text:'"Everyone falls when they\'re learning," said Mei. "When I learned to ride my bike, I fell lots of times. You just have to try again."',dur:9,chars:[ch('mei-standing',480,715,320),ch('pip-singing',800,712,140,{flip:true})]},
  {bg:'village-park',cam:'out',text:'So Pip tried again. Flap, flap, hop! He flew up to a low branch. Then he wobbled, slipped, and landed on the bench.',dur:9,chars:[ch('mei-walking',330,715,310,{move:'walk'}),ch('pip-flying',820,560,140,{move:'hop'})]},
  {bg:'village-park',cam:'in',text:'Pip tried again, and again, and again. Mei cheered every time. "You\'re getting higher, Pip! Keep going!"',dur:8,chars:[ch('mei-wave',420,715,320),ch('pip-flying',820,430,150,{move:'hop'})]},
  {bg:'forest-path',cam:'out',text:'Then one windy afternoon, Pip took a deep breath and spread his wings wide. Flap, flap, flap! He was flying! Over the flowers, over the fence, up to the very top of the tree!',dur:13,chars:[ch('mei-surprised',380,715,310),ch('pip-flying',880,250,170,{move:'hop'})]},
@@ -507,10 +507,10 @@ function miraWorld(){return withVo('mira-world',[
 function leoSorry(){return withVo('leo-sorry',[
  {bg:'playground',cam:'in',title:'Leo Says Sorry',text:'',dur:4,chars:[ch('leo-standing',600,715,330)]},
  {bg:'school-gate',cam:'out',text:'Leo loved recess. As soon as the bell rang, he was always the very first one out the door.',dur:7,chars:[ch('leo-jump',600,715,330,{move:'hop'})]},
- {bg:'playground',cam:'in',text:'One day, Mei brought her favorite teddy bear to school for Show and Tell. At recess, she sat by the slide, hugging it tight.',dur:9,chars:[ch('mei-teddy',760,712,260)]},
- {bg:'playground',cam:'out',text:'Leo was racing his friends to the slide. "Out of the way!" he shouted, running fast without looking where he was going.',dur:9,chars:[ch('leo-walking',300,715,320,{move:'walk'}),ch('mei-teddy',900,712,250)]},
- {bg:'playground',cam:'in',text:'Bump! Leo crashed right into Mei. Her teddy flew out of her arms and landed with a splash in a muddy puddle.',dur:8,chars:[ch('leo-standing',440,715,320),ch('mei-surprised',800,715,320)]},
- {bg:'playground',cam:'in',text:'Mei started to cry. Leo felt a funny, heavy feeling in his tummy. But the slide was waiting, so he ran off without a word.',dur:10,chars:[ch('mei-surprised',420,715,320),ch('leo-walking',880,715,320,{move:'walk'})]},
+ {bg:'muddy-playground',cam:'in',text:'One day, Mei brought her favorite teddy bear to school for Show and Tell. At recess, she sat by the slide, hugging it tight.',dur:9,chars:[ch('mei-teddy',760,712,260)]},
+ {bg:'muddy-playground',cam:'out',text:'Leo was racing his friends to the slide. "Out of the way!" he shouted, running fast without looking where he was going.',dur:9,chars:[ch('leo-walking',300,715,320,{move:'walk'}),ch('mei-teddy',900,712,250)]},
+ {bg:'muddy-puddle',cam:'in',text:'Bump! Leo crashed right into Mei. Her teddy flew out of her arms and landed with a splash in a muddy puddle.',dur:8,chars:[ch('leo-standing',440,715,320),ch('mei-surprised',800,715,320)]},
+ {bg:'muddy-playground',cam:'in',text:'Mei started to cry. Leo felt a funny, heavy feeling in his tummy. But the slide was waiting, so he ran off without a word.',dur:10,chars:[ch('mei-surprised',420,715,320),ch('leo-walking',880,715,320,{move:'walk'})]},
  {bg:'bright-classroom',cam:'in',text:'Back in class, Mr. Lee noticed that Leo looked sad. "Is something wrong, Leo?" he asked kindly.',dur:7,chars:[ch('teacher-explaining',820,715,450,{flip:true}),ch('leo-thinking',430,715,320)]},
  {bg:'bright-classroom',cam:'in',text:'Leo told him what happened. "Everyone makes mistakes," said Mr. Lee. "But when we hurt someone, we can try to make it right. What could you do?"',dur:10,chars:[ch('teacher-pointing',820,715,450,{flip:true}),ch('leo-thinking',430,715,320)]},
  {bg:'bright-classroom',cam:'in',text:'Leo walked over to Mei. "I\'m sorry I bumped you and didn\'t stop," he said. "Can I help clean your teddy?" Mei sniffed, and then she smiled.',dur:10,chars:[ch('leo-standing',450,715,320),ch('mei-standing',800,715,320,{flip:true})]},
@@ -518,16 +518,16 @@ function leoSorry(){return withVo('leo-sorry',[
  {bg:'playground',cam:'in',text:'Saying sorry can feel hard. But a kind "I\'m sorry" can turn a sad day into a happy one.',dur:7,chars:[ch('leo-wave',470,715,330),ch('mei-wave',780,715,320,{flip:true})]},
 ]);}
 function creationStory(){return withVo('creation',[
- {bg:'garden-rainbow',cam:'in',title:'God Made the World',text:'A story from the Bible.',dur:4,chars:[ch('dove',640,330,200)]},
- {bg:'clip-starry-lake',cam:'in',text:'In the beginning, there was nothing at all, only darkness. Then God said, "Let there be light!" And there was light. That was the very first day.',dur:10,chars:[]},
+ {bg:'garden-eden',cam:'in',title:'God Made the World',text:'A story from the Bible.',dur:4,chars:[ch('dove',640,330,200)]},
+ {bg:'first-light',cam:'in',text:'In the beginning, there was nothing at all, only darkness. Then God said, "Let there be light!" And there was light. That was the very first day.',dur:10,chars:[]},
  {bg:'clip-sunset-cove',cam:'out',text:'On the second day, God made the sky, wide and high. On the third day, God gathered the water into seas and made dry land appear.',dur:10,chars:[]},
  {bg:'forest-path',cam:'in',text:'Then God made plants grow all over the land: tall trees, soft green grass, and flowers of every color, with fruits and seeds of every kind.',dur:11,chars:[]},
- {bg:'clip-starry-lake',cam:'out',text:'On the fourth day, God made the sun to shine in the daytime, and the moon and the stars to shine at night.',dur:8,chars:[]},
- {bg:'sunny-beach',cam:'in',text:'On the fifth day, God filled the sea with fish and the sky with birds. Tweet, tweet! sang the little birds.',dur:8,chars:[ch('pip-flying',420,300,160,{move:'hop'}),ch('dove',880,250,170)]},
+ {bg:'sun-moon-stars',cam:'out',text:'On the fourth day, God made the sun to shine in the daytime, and the moon and the stars to shine at night.',dur:8,chars:[]},
+ {bg:'ocean-fish',cam:'in',text:'On the fifth day, God filled the sea with fish, turtles and great big whales. And He filled the sky with birds that sing, tweet, tweet!',dur:10,chars:[]},
  {bg:'pasture',cam:'in',text:'On the sixth day, God made all the animals: tall giraffes and stripy zebras, and great big elephants.',dur:8,chars:[ch('giraffes',300,718,250),ch('zebras',640,718,190),ch('elephants',990,718,200)]},
  {bg:'farm',cam:'in',text:'Lions that roar, sheep that say baa, and little rabbits that hop, hop, hop!',dur:6,chars:[ch('lions',330,720,170),ch('sheep-pair',700,718,160),ch('rabbits',1000,720,120)]},
- {bg:'garden-rainbow',cam:'in',text:'Then God made people, in His own image, to love Him and to take care of everything He had made.',dur:7,chars:[ch('kids-hands',640,715,300)]},
- {bg:'garden-rainbow',cam:'out',text:'God looked at everything He had made, and it was very good! And on the seventh day, God rested.',dur:7,chars:[ch('sheep-pair',360,718,150),ch('dove',640,280,170),ch('rabbits',930,720,110)]},
+ {bg:'garden-eden',cam:'in',text:'Then God made people, in His own image, to love Him and to take care of everything He had made.',dur:7,chars:[ch('kids-hands',640,715,300)]},
+ {bg:'garden-eden',cam:'out',text:'God looked at everything He had made, and it was very good! And on the seventh day, God rested.',dur:7,chars:[ch('sheep-pair',360,718,150),ch('dove',640,280,170),ch('rabbits',930,720,110)]},
  {bg:'village-park',cam:'in',text:'So when you see the bright sun, a pretty flower or a little bird, remember: God made them all. And God made you, too!',dur:8,chars:[ch('kids-wave',640,715,320)]},
 ]);}
 // /MORE-STORIES
