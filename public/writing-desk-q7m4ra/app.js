@@ -152,7 +152,7 @@
     if (P.deadline) { var days = Math.ceil((new Date(P.deadline + 'T23:59') - new Date()) / 864e5); var left = Math.max(0, P.target - w); dl = days >= 0 ? '<span class="note">' + days + ' day' + (days === 1 ? '' : 's') + ' left' + (left ? ' · ~' + fmt(Math.ceil(left / Math.max(1, days))) + ' words/day' : '') + '</span>' : '<span class="pill warn">Past the deadline</span>' }
     var h = '<div class="ptop"><div class="in"><button class="btn sm" data-a="desk">← Desk</button><input class="ptitle" id="ptitle" value="' + esc(P.title) + '" aria-label="Title">'
       + '<div style="min-width:150px"><div class="note" id="pw">' + fmt(w) + ' / ' + fmt(P.target) + ' words</div><div class="bar"><i id="pbar" style="width:' + Math.min(100, w / P.target * 100) + '%"></i></div></div>' + dl
-      + '<button class="btn sm" data-a="sprint">🏃 Sprint</button><button class="btn sm" data-a="block">🧩 Stuck?</button><button class="btn sm" data-a="focus">' + (focus ? '↔ Show panels' : '🎯 Focus') + '</button><button class="btn sm mob" data-a="help">💡 Help</button><button class="btn sm" data-a="export">⬇ Export</button><button class="btn sm ghost" data-a="pset" aria-label="Settings">⚙</button></div></div>';
+      + '<button class="btn sm" data-a="sprint">🏃 Sprint</button><button class="btn sm pri" data-a="stuck">😣 I’m stuck</button><button class="btn sm" data-a="block">🧩 Tools</button><button class="btn sm" data-a="focus">' + (focus ? '↔ Show panels' : '🎯 Focus') + '</button><button class="btn sm mob" data-a="help">💡 Help</button><button class="btn sm" data-a="export">⬇ Export</button><button class="btn sm ghost" data-a="pset" aria-label="Settings">⚙</button></div></div>';
     h += '<div class="layout"><aside class="card nav' + (navOpen ? '' : ' collapsed') + '" id="nav"><div class="row between" style="padding:2px 6px 8px"><b>' + t.icon + ' ' + esc(t.name) + '</b><button class="btn sm ghost mobnav" data-a="navT">' + (navOpen ? 'Hide sections ▴' : 'All sections ▾') + '</button></div><div class="secs">';
     var shown = {};
     P.secs.forEach(function (x) { var bb = baseOf(P, x), stt = state(P, x);
@@ -170,7 +170,7 @@
   function tabBody(s, b) {
     if (tab === 'think') return '<p class="note" style="margin:12px 0 4px">Answer in rough notes: phrases, lists, half-sentences. Nobody else sees this.</p><div class="stack qa">' + b.q.map(function (q, i) { return '<div><label for="q' + i + '">' + esc(q) + '</label><textarea id="q' + i + '" data-note="' + i + '" rows="2">' + esc(s.notes[i] || '') + '</textarea></div>' }).join('') + '</div>';
     if (tab === 'outline') return '<p class="note" style="margin:12px 0 6px">List the points of this section in the order you will make them, one per line. Short phrases are fine.</p><textarea id="outline" class="draft" style="min-height:280px;font-size:16px" placeholder="• First point&#10;• Evidence for it&#10;• Second point&#10;• …">' + esc(s.outline) + '</textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-a="fillOutline">Fill from my answers</button><span class="note">' + b.moves.length + ' typical moves for this section: ' + esc(b.moves.map(function (m) { return m.n }).join(' → ')) + '</span></div>';
-    if (tab === 'draft') { var w = sWords(s); return '<div class="row between" style="margin:12px 0 6px"><div style="flex:1;min-width:160px"><div class="note">' + fmt(w) + ' / ~' + fmt(tw(P, s)) + ' words</div><div class="bar"><i id="dbar" style="width:' + Math.min(100, w / tw(P, s) * 100) + '%"></i></div></div><div class="row">' + (!s.draft.trim() && (s.outline.trim() || Object.keys(s.notes).length) ? '<button class="btn sm" data-a="scaffold">Start from my outline</button>' : '') + '<button class="btn sm" data-a="notesPeek">👁 My notes</button></div></div><div id="peek" hidden></div>' + promptCard(s, b) + '<textarea id="draft" class="draft" placeholder="Start writing here. Tap a sentence starter on the right to insert it where your cursor is.">' + esc(s.draft) + '</textarea><p class="note">Lines in [square brackets] are your own outline points. Write under them, then delete the brackets.</p>' }
+    if (tab === 'draft') { var w = sWords(s); return '<div class="row between" style="margin:12px 0 6px"><div style="flex:1;min-width:160px"><div class="note">' + fmt(w) + ' / ~' + fmt(tw(P, s)) + ' words</div><div class="bar"><i id="dbar" style="width:' + Math.min(100, w / tw(P, s) * 100) + '%"></i></div></div><div class="row">' + (!s.draft.trim() && (s.outline.trim() || Object.keys(s.notes).length) ? '<button class="btn sm" data-a="scaffold">Start from my outline</button>' : '') + '<button class="btn sm" data-a="notesPeek">👁 My notes</button><button class="btn sm pri" data-a="stuck">😣 I’m stuck</button></div></div><div id="peek" hidden></div>' + promptCard(s, b) + '<textarea id="draft" class="draft" placeholder="Start writing here. Tap a sentence starter on the right to insert it where your cursor is.">' + esc(s.draft) + '</textarea><p class="note">Lines in [square brackets] are your own outline points. Write under them, then delete the brackets.</p>' }
     var r = analyze(s.draft);
     return '<div class="stack" style="margin-top:12px"><h3 style="font-size:18px">Before you move on</h3><div class="chk">' + b.check.map(function (c, i) { return '<label><input type="checkbox" data-tick="' + i + '"' + (s.ticks[i] ? ' checked' : '') + '>' + esc(c) + '</label>' }).join('') + '</div>'
       + '<h3 style="font-size:18px">Check my writing</h3><p class="note" style="margin:0">Suggestions, not rules. You decide what to change. Highlights show the words concerned; wavy lines mark long sentences.</p>' + [['Style and clarity', r.out.filter(function (x) { return !x.g })], ['Copy editing', r.out.filter(function (x) { return x.g })]].map(function (g) { return g[1].length ? '<h4 style="margin:10px 0 0">' + g[0] + '</h4>' + g[1].map(function (x) { return '<div class="issue ' + (x.c === 'warn' ? '' : x.c) + '">' + esc(x.m) + '</div>' }).join('') : '' }).join('') + (r.html ? '<details><summary>Show my draft with highlights</summary><div class="marked">' + r.html + '</div></details>' : '')
@@ -295,6 +295,40 @@
     if (id === 'sprint') { var o6 = dlg('<h2>🏃 Writing sprint</h2><p>Focus on writing only. No email, no checking sources: mark gaps with [CHECK] and keep going. The desk counts the words you add.</p><div class="row">' + [15, 25, 45].map(function (m) { return '<button class="btn' + (m === 25 ? ' pri' : '') + '" data-sm="' + m + '">' + m + ' minutes</button>' }).join('') + '<button class="btn" data-x>Cancel</button></div>');
       o6.addEventListener('click', function (e) { var m = e.target.dataset.sm; if (m) { o6.remove(); if (P) { tab = 'draft'; render() } startSprint(+m) } }); return }
   }
+  /* "I'm stuck": one prompt, chosen from where the writer is right now */
+  function stuckPrompts() {
+    var b = baseOf(P, SEC), d = SEC.draft.trim(), w = sWords(SEC), L = [];
+    var unans = b.q.filter(function (_, i) { return !(SEC.notes[i] || '').trim() });
+    var m = b.moves[Math.min(b.moves.length - 1, Math.floor(w / tw(P, SEC) * b.moves.length))];
+    var sents = d.replace(/\[[^\]]*\]/g, '').match(/[^.!?\n]+[.!?]/g) || [], last = (sents[sents.length - 1] || '').trim().replace(/[.!?]$/, '');
+    if (!d) {
+      L.push({ t: 'Finish this sentence with your own idea. Do not worry about style.', s: m.s[0] });
+      if (unans[0]) L.push({ t: 'Answer this in one plain sentence, as if speaking: ' + unans[0] });
+      L.push({ t: 'Write the one thing you most want the reader to understand from “' + SEC.label + '”. Start with “The point is…”, then delete those words later.', s: 'The point is that ___.' });
+    } else {
+      if (last) {
+        L.push({ t: 'Your last sentence: “' + last.slice(0, 160) + '”. What is the next logical step? Write one sentence that gives an example of it.', s: 'For example, ___.' });
+        L.push({ t: 'Your last sentence: “' + last.slice(0, 160) + '”. Why does it matter? Write one sentence that explains.', s: 'This matters because ___.' });
+        L.push({ t: 'Would a skeptical reader accept your last sentence? Write one sentence that answers their objection.', s: 'One might object that ___. However, ___.' });
+      }
+      L.push({ t: 'Next move in this section: ' + m.n + '. ' + m.tip + ' Write ' + size(moveW(P, SEC)) + '.', s: m.s[Math.floor(Math.random() * m.s.length)] });
+      var outl = SEC.outline.split(/\n/).map(function (x) { return x.replace(/^[\s•\-*\d.)]+/, '').trim() }).filter(Boolean), todo = outl.filter(function (x) { return d.toLowerCase().indexOf(x.toLowerCase().slice(0, 25)) < 0 });
+      if (todo.length) L.push({ t: 'A point from your outline you have not written yet: “' + todo[0] + '”. Write two sentences about it.' });
+    }
+    L.push({ t: WD.UNSTICK[Math.floor(Math.random() * WD.UNSTICK.length)] + ' Answer in three sentences, then keep the best one.' });
+    return L;
+  }
+  var SI = 0;
+  function stuck() {
+    if (!P) return;
+    var L = stuckPrompts(), o = dlg('<h2>😣 Stuck? Try this</h2><div class="welcome" id="stP" style="font-family:var(--f-write);font-size:19px;line-height:1.55"></div><textarea id="stA" class="draft" style="min-height:150px;margin-top:12px;font-size:17px" placeholder="Write here. Rough is fine. It goes into your draft when you tap Add."></textarea><div class="row" style="margin-top:10px"><button class="btn pri" id="stAdd">Add to my draft</button><button class="btn" id="stN">Another prompt</button><button class="btn" id="stT">More tools</button><button class="btn" data-x>Close</button><span class="note" id="stW"></span></div>');
+    var show = function () { var p = L[SI % L.length]; $('#stP', o).innerHTML = esc(p.t); var a = $('#stA', o); if (p.s && !a.value.trim()) { a.value = p.s; var i = p.s.indexOf('___'); a.focus(); if (i >= 0) a.setSelectionRange(i, i + 3) } else a.focus() };
+    show();
+    $('#stA', o).oninput = function () { $('#stW', o).textContent = wc(this.value) + ' words' };
+    $('#stN', o).onclick = function () { var a = $('#stA', o); if (L.some(function (p) { return p.s === a.value })) a.value = ''; SI++; show() };
+    $('#stT', o).onclick = function () { o.remove(); htab = 'stuck'; if (innerWidth <= 1100) { $('#help').classList.add('open'); $('#hb').innerHTML = helpBody(baseOf(P, SEC), nextStep(P, SEC)) } else render() };
+    $('#stAdd', o).onclick = function () { var v = $('#stA', o).value.trim(); if (!v || L.some(function (p) { return p.s === v })) return $('#stA', o).focus(); var cur = SEC.draft.replace(/\s+$/, ''); SEC.draft = (cur ? cur + (/\n$/.test(SEC.draft) ? '\n' : ' ') : '') + v + ' '; save(true); o.remove(); tab = 'draft'; render(); var dd = $('#draft'); if (dd) { dd.focus(); dd.setSelectionRange(dd.value.length, dd.value.length); lastCaret = dd.value.length } toast('Added. Keep going!'); SI++ };
+  }
   function startSprint(mins, task) {
     if (sprint) clearInterval(sprint.iv);
     save(true); sprint = { end: Date.now() + mins * 6e4, start: totalAll(), now: totalAll(), task: task };
@@ -320,6 +354,7 @@
     var a = d.a; if (!a) return; if (t.tagName === 'A') e.preventDefault();
     if (a === 'desk') { save(true); view = 'home'; render(); scrollTo(0, 0) }
     else if (a === 'block') { if (view === 'project') { htab = 'stuck'; if (innerWidth <= 1100) { $('#help').classList.add('open'); $('#hb').innerHTML = helpBody(baseOf(P, SEC), nextStep(P, SEC)) } else render() } else dlg('<h2>🧩 Stuck?</h2><p class="note">Pick one of these.</p>' + WD.BLOCK.filter(function (x) { return ['free', 'friend', 'questions', 'sprint', 'worst'].indexOf(x.id) >= 0 }).map(function (x) { return '<button class="move" style="display:block;width:100%;text-align:left" data-blk="' + x.id + '" data-x><h4>' + x.icon + ' ' + esc(x.n) + '</h4><p style="margin:0">' + esc(x.d) + '</p></button>' }).join('') + '<button class="btn" data-x>Close</button>') }
+    else if (a === 'stuck') stuck();
     else if (a === 'backup') backupDialog();
     else if (a === 'goal') { var g = prompt('How many words do you want to write each day?', S.goal); if (g && +g > 0) { S.goal = Math.round(+g); save(true); render() } }
     else if (a === 'theme') { var r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); r.dataset.theme = cur === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(KEY + '-theme', r.dataset.theme) } catch (x) { } }
