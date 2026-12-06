@@ -116,7 +116,7 @@ details summary{cursor:pointer;font-weight:600;padding:6px 0}
 .issue{border-left:4px solid var(--warn);background:var(--warn-bg);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px}
 .issue.info{border-color:var(--muted);background:var(--panel2)}.issue.good{border-color:var(--ok);background:var(--ok-bg)}
 .marked{font-family:var(--f-write);font-size:16px;line-height:1.75;white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;max-height:420px;overflow:auto}
-.marked mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}.marked mark.long{background:none;text-decoration:underline wavy var(--accent2)}
+.marked mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;cursor:pointer}.marked mark:hover{filter:brightness(.92)}.marked mark.long{background:none;text-decoration:underline wavy var(--accent2)}
 .chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-weight:500}.chk input{width:18px;height:18px;margin-top:3px;flex:none}
 .ov{position:fixed;inset:0;background:rgba(20,12,5,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
 .dlg{width:min(680px,100%);max-height:92vh;overflow:auto;background:var(--panel);border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -134,6 +134,6 @@ details summary{cursor:pointer;font-weight:600;padding:6px 0}
 <div id="app"></div>
 <div id="printOut" style="display:none"></div>
 <script src="content.js?v=3"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

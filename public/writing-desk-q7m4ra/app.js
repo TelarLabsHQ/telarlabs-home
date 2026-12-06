@@ -117,9 +117,33 @@
     ce.forEach(function (m) { out.push({ c: 'warn', g: 'Copy editing', m: m }) });
     if (!out.length) out.push({ c: 'good', m: 'No common problems found. Read it aloud once: your ear catches what checks miss.' });
     marks.sort(function (a, b) { return a[0] - b[0] }); var h = '', p = 0;
-    marks.forEach(function (m) { if (m[0] < p) return; h += esc(text.slice(p, m[0])) + '<mark' + (m[2] === 'long' ? ' class="long"' : '') + '>' + esc(text.slice(m[0], m[1])) + '</mark>'; p = m[1] }); h += esc(text.slice(p));
+    marks.forEach(function (m) { if (m[0] < p) return; h += esc(text.slice(p, m[0])) + '<mark tabindex="0" role="button" data-ms="' + m[0] + '" data-me="' + m[1] + '" data-mk="' + m[2] + '"' + (m[2] === 'long' ? ' class="long"' : '') + '>' + esc(text.slice(m[0], m[1])) + '</mark>'; p = m[1] }); h += esc(text.slice(p));
     return { out: out, html: h };
   }
+
+  /* tap a highlight: what it is, words to use instead, and a jump to that spot in the draft */
+  function tipFor(txt, kind) {
+    var t = txt.toLowerCase().replace(/\s+/g, ' ').trim(), alts = [], msg = '';
+    if (kind === 'long') { var n = wc(txt); return { msg: 'This sentence has ' + n + ' words. Long sentences are harder to follow. Try splitting it where you see “and”, “which”, “because” or a semicolon, or move part of it into the next sentence.', alts: [] } }
+    var dbl = t.match(/^(\w+) \1$/); if (dbl) return { msg: 'The word “' + dbl[1] + '” is repeated. Delete one.', alts: [txt.split(/\s+/)[0]] };
+    var wd = WD.WORDY.filter(function (w) { return w[0] === t })[0];
+    if (wd) { msg = 'Wordy phrase. A shorter form usually reads better.'; alts = /^\(/.test(wd[1]) ? [] : wd[1].split(' / '); if (/^\(/.test(wd[1])) msg += ' ' + wd[1].replace(/[()]/g, '').replace(/^./, function (c) { return c.toUpperCase() }) + '.'; return { msg: msg, alts: alts, cut: /cut/.test(wd[1]) } }
+    if (WD.BOOST.indexOf(t) >= 0) return { msg: '“' + txt + '” makes a very strong claim. Keep it only if your evidence fully supports it. Otherwise soften it.', alts: ({ prove: ['show', 'suggest', 'indicate'], proves: ['shows', 'suggests', 'indicates'], proved: ['showed', 'suggested', 'indicated'], always: ['usually', 'often', 'in most cases'], never: ['rarely', 'seldom', 'hardly ever'], clearly: ['(cut it)', 'evidently'], obviously: ['(cut it)', 'evidently'], undoubtedly: ['(cut it)', 'very likely'], certainly: ['(cut it)', 'very likely'], definitely: ['(cut it)', 'very likely'], everyone: ['most people', 'many'], nobody: ['few people', 'hardly anyone'], 'all people': ['most people', 'many people'] })[t] || [] };
+    var key = t === 'a lot' ? 'a lot of' : t, w = WD.WORDS[key] || WD.WORDS[t.replace(/s$/, '')];
+    if (WD.VAGUE[t]) msg = '“' + txt + '” is vague in academic writing. Say exactly what you mean, or cut it.';
+    else msg = '“' + txt + '” is a general verb. A more precise one may say more.';
+    return { msg: msg, alts: (w || []).map(function (x) { return /^\(/.test(x) ? '(cut it)' : x.replace(/\s*\(.*\)$/, '') }) };
+  }
+  function showTip(m) {
+    var a = +m.dataset.ms, e = +m.dataset.me, txt = SEC.draft.slice(a, e), T2 = tipFor(txt, m.dataset.mk), box = $('#tipBox');
+    $$('#marked mark').forEach(function (x) { x.style.outline = x === m ? '2px solid var(--accent2)' : '' });
+    box.hidden = false; box.className = 'why'; box.style.marginTop = '10px';
+    box.innerHTML = '<div class="row between"><b>“' + esc(txt.length > 60 ? txt.slice(0, 57) + '…' : txt) + '”</b><button class="btn sm ghost" data-a="tipX" aria-label="Close">✕</button></div><div style="margin:4px 0 8px">' + esc(T2.msg) + '</div>'
+      + (T2.alts.length ? '<div class="note">Replace with:</div><div>' + T2.alts.map(function (x) { return '<button class="wchip" data-rep="' + esc(x) + '" data-ra="' + a + '" data-re="' + e + '">' + esc(x) + '</button>' }).join('') + '</div>' : '')
+      + '<div class="row" style="margin-top:8px"><button class="btn sm pri" data-goto-s="' + a + '" data-goto-e="' + e + '">Go to this spot in my draft</button></div>';
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function matchCase(orig, rep) { if (/^[A-Z]/.test(orig) && rep) return rep.charAt(0).toUpperCase() + rep.slice(1); return rep }
 
   /* ---------- rendering ---------- */
   var app = $('#app');
@@ -174,7 +198,7 @@
     if (tab === 'draft') { var w = sWords(s); return '<div class="row between" style="margin:12px 0 6px"><div style="flex:1;min-width:160px"><div class="note">' + fmt(w) + ' / ~' + fmt(tw(P, s)) + ' words</div><div class="bar"><i id="dbar" style="width:' + Math.min(100, w / tw(P, s) * 100) + '%"></i></div></div><div class="row">' + (!s.draft.trim() && (s.outline.trim() || Object.keys(s.notes).length) ? '<button class="btn sm" data-a="scaffold">Start from my outline</button>' : '') + '<button class="btn sm" data-a="notesPeek">👁 My notes</button><button class="btn sm pri" data-a="stuck">😣 I’m stuck</button></div></div><div id="peek" hidden></div>' + promptCard(s, b) + '<textarea id="draft" class="draft" placeholder="Start writing here. Tap a sentence starter on the right to insert it where your cursor is.">' + esc(s.draft) + '</textarea><p class="note">Lines in [square brackets] are your own outline points. Write under them, then delete the brackets.</p>' }
     var r = analyze(s.draft);
     return '<div class="stack" style="margin-top:12px"><h3 style="font-size:18px">Before you move on</h3><div class="chk">' + b.check.map(function (c, i) { return '<label><input type="checkbox" data-tick="' + i + '"' + (s.ticks[i] ? ' checked' : '') + '>' + esc(c) + '</label>' }).join('') + '</div>'
-      + ((s.snips || []).filter(function (x) { return !x.used }).length ? '<div class="issue info">' + s.snips.filter(function (x) { return !x.used }).length + ' saved snippet(s) in Sources are not used yet. Use them, move them to another section, or let them go.</div>' : '') + '<h3 style="font-size:18px">Check my writing</h3><p class="note" style="margin:0">Suggestions, not rules. You decide what to change. Highlights show the words concerned; wavy lines mark long sentences.</p>' + [['Style and clarity', r.out.filter(function (x) { return !x.g })], ['Copy editing', r.out.filter(function (x) { return x.g })]].map(function (g) { return g[1].length ? '<h4 style="margin:10px 0 0">' + g[0] + '</h4>' + g[1].map(function (x) { return '<div class="issue ' + (x.c === 'warn' ? '' : x.c) + '">' + esc(x.m) + '</div>' }).join('') : '' }).join('') + (r.html ? '<details><summary>Show my draft with highlights</summary><div class="marked">' + r.html + '</div></details>' : '')
+      + ((s.snips || []).filter(function (x) { return !x.used }).length ? '<div class="issue info">' + s.snips.filter(function (x) { return !x.used }).length + ' saved snippet(s) in Sources are not used yet. Use them, move them to another section, or let them go.</div>' : '') + '<h3 style="font-size:18px">Check my writing</h3><p class="note" style="margin:0">Suggestions, not rules. You decide what to change. Highlights show the words concerned; wavy lines mark long sentences.</p>' + [['Style and clarity', r.out.filter(function (x) { return !x.g })], ['Copy editing', r.out.filter(function (x) { return x.g })]].map(function (g) { return g[1].length ? '<h4 style="margin:10px 0 0">' + g[0] + '</h4>' + g[1].map(function (x) { return '<div class="issue ' + (x.c === 'warn' ? '' : x.c) + '">' + esc(x.m) + '</div>' }).join('') : '' }).join('') + (r.html ? '<details open><summary>My draft with highlights <span class="note" style="font-weight:400">· tap a highlight for a tip</span></summary><div class="marked" id="marked">' + r.html + '</div><div id="tipBox" hidden></div></details>' : '')
       + '<div class="row"><button class="btn ' + (s.done ? '' : 'pri') + '" data-a="done">' + (s.done ? 'Mark as not done' : '✓ Mark this section done') + '</button><button class="btn" data-tab="draft">Back to the draft</button></div></div>';
   }
 
@@ -410,7 +434,12 @@
 
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
+    var mk = e.target.closest('#marked mark'); if (mk) { showTip(mk); return }
     var t = e.target.closest('button,a,[data-open],[data-new]'); if (!t) return;
+    if (t.dataset.rep != null) { var ra = +t.dataset.ra, re = +t.dataset.re, old = SEC.draft.slice(ra, re), nw = t.dataset.rep === '(cut it)' || t.dataset.rep === '(cut)' ? '' : matchCase(old, t.dataset.rep), pre = SEC.draft.slice(0, ra), post = SEC.draft.slice(re);
+      if (!nw) { pre = pre.replace(/[ \t]+$/, ''); if (/^[,.;:]/.test(post) === false && pre && post && !/^\s/.test(post)) post = ' ' + post; if (/^[a-z]/.test(post.trim()) && /[.!?]\s*$/.test(pre + ' ')) post = post.replace(/^(\s*)([a-z])/, function (_, sp, c) { return sp + c.toUpperCase() }) }
+      SEC.draft = pre + nw + post; save(true); render(); toast(nw ? 'Changed to “' + nw + '”' : 'Removed'); return }
+    if (t.dataset.gotoS != null) { var gs = +t.dataset.gotoS, ge = +t.dataset.gotoE; tab = 'draft'; render(); var dd = $('#draft'); dd.focus(); dd.setSelectionRange(gs, ge); lastCaret = gs; var lh = parseFloat(getComputedStyle(dd).lineHeight) || 30, lines = dd.value.slice(0, gs).split('\n').reduce(function (n, l) { return n + Math.max(1, Math.ceil(l.length / 70)) }, 0); dd.scrollTop = Math.max(0, (lines - 3) * lh); dd.scrollIntoView({ block: 'center' }); return }
     var d = t.dataset;
     if (d.open) { P = S.projects.filter(function (p) { return p.id === d.open })[0]; SEC = P.secs.filter(function (s) { return !s.done && !baseOf(P, s).last })[0] || P.secs[0]; tab = nextStep(P, SEC).tab || 'think'; view = 'project'; render(); scrollTo(0, 0); return }
     if (d.new) return newDialog(d.new);
@@ -431,6 +460,7 @@
     else if (a === 'block') { if (view === 'project') { htab = 'stuck'; if (innerWidth <= 1100) { $('#help').classList.add('open'); $('#hb').innerHTML = helpBody(baseOf(P, SEC), nextStep(P, SEC)) } else render() } else dlg('<h2>🧩 Stuck?</h2><p class="note">Pick one of these.</p>' + WD.BLOCK.filter(function (x) { return ['free', 'friend', 'questions', 'sprint', 'worst'].indexOf(x.id) >= 0 }).map(function (x) { return '<button class="move" style="display:block;width:100%;text-align:left" data-blk="' + x.id + '" data-x><h4>' + x.icon + ' ' + esc(x.n) + '</h4><p style="margin:0">' + esc(x.d) + '</p></button>' }).join('') + '<button class="btn" data-x>Close</button>') }
     else if (a === 'snAdd') { var tx = $('#snT').value.trim(); if (!tx) return $('#snT').focus(); var kd = $('#snK').value; if (kd === 'primary' && guessKind(tx) === 'data' && confirm('This looks like a figure or statistic. Save it as “Data or statistic”?')) kd = 'data';
       SEC.snips = SEC.snips || []; SEC.snips.unshift({ id: uid(), text: tx, src: $('#snS').value.trim(), page: $('#snP').value.trim(), kind: kd, why: $('#snW').value.trim(), used: false }); save(true); render() }
+    else if (a === 'tipX') { $('#tipBox').hidden = true; $$('#marked mark').forEach(function (x) { x.style.outline = '' }) }
     else if (a === 'stuck') stuck();
     else if (a === 'backup') backupDialog();
     else if (a === 'goal') { var g = prompt('How many words do you want to write each day?', S.goal); if (g && +g > 0) { S.goal = Math.round(+g); save(true); render() } }
@@ -460,6 +490,7 @@
     else if (t.id === 'wq') { $('#wres').innerHTML = wordResults(t.value) }
   });
   document.addEventListener('change', function (e) { var d = e.target.dataset; if (d.tick != null) { SEC.ticks[d.tick] = e.target.checked; save(true); var ns = nextStep(P, SEC), nx = $('.next'); if (nx) { /* refresh the next-step banner only */ render() } } });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#marked mark')) { e.preventDefault(); showTip(e.target) } });
   document.addEventListener('keyup', function (e) { if (e.target.id === 'draft') lastCaret = e.target.selectionStart });
   document.addEventListener('mouseup', function (e) { if (e.target.id === 'draft') lastCaret = e.target.selectionStart });
   document.addEventListener('focusout', function (e) { if (e.target.id === 'draft') lastCaret = e.target.selectionStart });
