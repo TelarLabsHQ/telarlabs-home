@@ -1,0 +1,41 @@
+# Telar Labs
+
+> Free tools and practical guides for teachers, schools and event organizers, from Telar Labs.
+
+Telar Labs is free to use, with no sign-up, and works in any web browser on phones and computers. It is made by Telar Labs (https://telarlabs.net), a small independent studio.
+
+## Guides
+
+- [Solicitation Letter Samples for Churches, Schools and Communities (Free to Copy)](https://telarlabs.net/guides/solicitation-letter-samples/): Four ready-to-copy solicitation and donation letter samples for a church project, a school or PTA fundraiser, a community relief drive and medical help for a family, plus how to write your own and how to send it so people actually give.
+- [Christmas Party Games and Exchange Gift Ideas (Monito-Monita Themes Included)](https://telarlabs.net/guides/christmas-party-games-exchange-gift/): Easy Christmas party games for offices, classes, churches and families, exchange gift ideas by budget, a week-by-week Monito-Monita theme list, and free tools for drawing names, raffles and game brackets.
+- [How to Reduce Cheating in Online Quizzes: A Practical Guide for Teachers](https://telarlabs.net/guides/reduce-cheating-online-quizzes/): Practical ways to reduce cheating in Google Forms, Microsoft Forms and other online quizzes: better questions, smart settings, timing, supervision and tab-switch monitoring.
+- [How to Sell Event Tickets When Buyers Pay You Directly](https://telarlabs.net/guides/sell-tickets-buyers-pay-you-directly/): How to sell tickets for a small event with e-wallets, bank transfers, card links or cash paid straight to you: setting up payment, checking proof of payment, and avoiding mix-ups.
+- [Tickets for a School Christmas Program: A Simple Plan for Teachers and Parents](https://telarlabs.net/guides/school-christmas-program-tickets/): How to manage seats and tickets for a school Christmas program or concert: fair limits per family, showings by grade, free or paid tickets, collecting money safely, clear messages to parents and an easy check-in.
+- [How to Sell Tickets for a Church Christmas Concert](https://telarlabs.net/guides/church-christmas-concert-tickets/): A practical plan for church Christmas concerts: free or paid tickets, ticket types and prices, seating limits, a simple timeline, handling money transparently, check-in at the door and thanking everyone afterwards.
+- [Grading the Writing Process in the Age of AI](https://telarlabs.net/guides/writing-process-age-of-ai/): AI detectors are unreliable. Here's how teachers can look at how an essay was written, with drafts, in-class writing and process recordings, and have fair conversations with students.
+- [How to Turn a Projector or TV into a Classroom Whiteboard](https://telarlabs.net/guides/projector-tv-classroom-whiteboard/): You don't need an expensive interactive board. Here's how to use a laptop, tablet or phone with a projector or TV as a digital whiteboard, with setups, tips and common problems.
+- [Class Reunion Planning Checklist: From First Message to the Big Night](https://telarlabs.net/guides/class-reunion-planning-checklist/): A practical timeline and checklist for organizing a class reunion or alumni homecoming: forming a committee, finding classmates, budgeting, collecting payments and running the night.
+- [Video Sizes and Safe Zones for TikTok, Reels, Shorts and YouTube](https://telarlabs.net/guides/video-sizes-tiktok-reels-shorts-youtube/): The right video size, aspect ratio and safe zones for TikTok, Instagram Reels, YouTube Shorts, YouTube and Facebook, plus how to make one video work on several platforms.
+- [Google Forms Quiz Settings That Reduce Cheating](https://telarlabs.net/guides/google-forms-quiz-settings/): A step-by-step checklist of Google Forms settings that make quizzes fairer: shuffling, one response per student, releasing scores later, locked mode, and what Forms can't do.
+- [Google Forms or a Ticket Page? Choosing a Sign-Up Tool for Small Events](https://telarlabs.net/guides/google-forms-vs-ticket-page-small-events/): An honest comparison of Google Forms and a proper ticket or registration page for small events of 20 to 300 people: limits, payments, check-in, records and when each one makes sense.
+- [10 Whiteboard Activities for the Projector Classroom](https://telarlabs.net/guides/whiteboard-activities-projector-classroom/): Ten simple, low-prep activities for teaching with a digital whiteboard on a projector or TV, for any subject and grade, with tips on preparing pages before class.
+- [How to Run a Smooth Event Check-In at the Door](https://telarlabs.net/guides/smooth-event-check-in/): Practical tips for a fast, friendly event entrance: staffing, layout, QR ticket scanning, handling problems, walk-ins and cash, and keeping an accurate attendance record.
+- [Teaching When the Wi-Fi Drops: Offline-Friendly Lesson Planning](https://telarlabs.net/guides/teaching-when-wifi-drops/): How to plan lessons that keep working when the school internet fails: offline-ready tools, downloaded materials, backup activities and a simple checklist for teachers.
+- [How to Price Tickets for a Small Community Event](https://telarlabs.net/guides/price-tickets-community-event/): A simple method for setting ticket prices for school programs, church concerts, reunions and community events: covering costs, break-even, ticket types, early bird prices and free tickets.
+- [Running Zumba and Fitness Classes with Limited Slots](https://telarlabs.net/guides/fitness-classes-limited-slots/): How fitness instructors can manage Zumba, yoga, bootcamp and dance classes with limited slots: sign-ups per session, payments, drop-ins and packages, no-shows, and waivers.
+- [Planning a School Fundraiser Event: A Step-by-Step Guide](https://telarlabs.net/guides/school-fundraiser-event-planning/): How to plan a school fundraising event, from choosing the right kind of event and setting a goal to selling tickets, involving parents, handling money transparently and reporting results.
+- [How to Make a School or Church Event Recap Video](https://telarlabs.net/guides/school-event-recap-video/): A simple plan for a short recap video of a school program, church event or community gathering: what to film, how to edit, music you're allowed to use, and privacy for children.
+
+## Pages
+
+- [Guides for Teachers, Organizers and Creators](https://telarlabs.net/guides/): Practical, free guides from Telar Labs: reducing cheating in online quizzes, teaching with a projector, selling event tickets, planning reunions and making videos.
+- [About](https://telarlabs.net/about/): About Telar Labs, an independent studio making simple, free web tools for teachers, event organizers and creators.
+
+## Other free tools from Telar Labs
+
+- [QuizPolice](https://quizpolice.telarlabs.net): Free quiz monitoring: see when students leave a Google Forms, Microsoft Forms or Wayground quiz. Plus grade tools and practice games.
+- [PizarraPad](https://pizarrapad.telarlabs.net): Free online whiteboard for the classroom projector, with classroom tools: timer, spinner wheel, name picker, group maker, scoreboard.
+- [DraftTrail](https://drafttrail.telarlabs.net): Free writing-process recorder: see how an essay was written, step by step. Plus writing tools and guides on AI and student writing.
+- [Tixward](https://tixward.telarlabs.net): Free event tickets, bookings, donation and collection pages, plus free school and event tools: scoresheets, certificates, raffles, Secret Santa.
+- [Telar Clips](https://clips.telarlabs.net): Free motion backgrounds, illustrated scenes and green screens for videos, programs and greetings.
+- [Telar Stories](https://stories.telarlabs.net): Free narrated picture-book story videos for kids, with printable activity sheets.
