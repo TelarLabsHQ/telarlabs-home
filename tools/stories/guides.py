@@ -466,15 +466,52 @@ STORIES = [
    '<b>Thank-you prayer:</b> take turns saying “Thank you, God, for…” and naming something God made.',
    '<b>Care for creation:</b> pick one way to look after the world this week, like watering a plant or picking up litter.'],
   pages=[('Color the giraffes', 'A coloring page with two giraffes, and a box to draw the sun, moon and stars.'), ('Put the story in order', 'Four pictures from the story to number 1 to 4, then retell. Answers at the bottom.'), ('Think, talk and draw', 'Four questions and a big box to draw your favorite thing God made.')]),
+ dict(slug='jonah-and-the-big-fish', id='jonah', title='Jonah and the Big Fish',
+  desc='A free narrated Bible story for children about Jonah, who ran away from God, was swallowed by a big fish, prayed and was given a second chance, with a free printable activity pack.',
+  age='Ages 3 to 8', mins='About 1½ minutes', theme='Obeying God, saying sorry, God’s forgiveness',
+  summary='<p>God asks Jonah to go to the big city of Nineveh and tell the people to stop doing wrong things. But Jonah crosses his arms, says “No!” and gets on a boat sailing the other way. Out at sea a great storm comes, and Jonah knows it is his fault. He is thrown into the sea, and God sends a big fish to swallow him. For three days and three nights Jonah prays inside the fish: “I’m sorry, God. Thank you for saving me.” The fish spits him out onto the beach, and this time Jonah goes straight to Nineveh. The people listen, they are sorry, and God forgives them. (Based on Jonah 1 to 3.)</p>',
+  lesson='<p>We can never run away from God, and He never stops caring for us. When we get things wrong and say sorry, God is always ready to forgive and give us a second chance, just as He did for Jonah and for the people of Nineveh.</p>',
+  before=['Have you ever not wanted to do something you were asked to do? What happened?', 'What do you know about whales and big fish?', 'Look at the title scene. Where do you think Jonah is?'],
+  after=['What did God ask Jonah to do?', 'Why do you think Jonah ran away?', 'What happened on the boat?', 'What did Jonah pray inside the big fish?', 'What did Jonah do when the fish let him out?', 'How did God show kindness to Jonah and to the people of Nineveh?'],
+  activities=['<b>Big fish in a bag:</b> draw Jonah on a small card and hide him in a paper-bag “fish”, then take him out as you retell the story.',
+   '<b>Storm sounds:</b> make wind with your voice, rain with your fingers and thunder with a drum, then let everything go quiet when Jonah prays.',
+   '<b>Sorry prayer:</b> talk about a time to say sorry, and say a short prayer together, like Jonah did.',
+   '<b>Second chances:</b> think of someone who said sorry to you. How can you show them kindness this week?'],
+  pages=[('Color Jonah and the big fish', 'A coloring page with Jonah and the big fish, and a box to draw his boat.'), ('Put the story in order', 'Four pictures from the story to number 1 to 4, then retell. Answers at the bottom.'), ('Think, talk and draw', 'Four questions and a big box to draw the inside of the big fish.')]),
+ dict(slug='the-turtle-and-the-bunny', id='race', title='The Turtle and the Bunny',
+  desc='A free narrated retelling of the classic fable about a slow turtle and a fast bunny who have a race, with Hoot the owl as the judge and a free printable activity pack.',
+  age='Ages 3 to 7', mins='About 1½ minutes', theme='Perseverance, not giving up, humility',
+  summary='<p>Clover the bunny is the fastest hopper in the whole meadow, and she giggles at Shelly the turtle for being so slow. So Shelly says, “Then let’s have a race.” Hoot the wise old owl is the judge. Clover zooms off and is soon so far ahead that she decides to take a nap under a shady tree. But Shelly keeps going, step by step, past the bench and past the sleeping bunny. When Clover wakes up, Shelly is already at the big apple tree. Clover says, “Well done, Shelly. You were slow, but you never stopped.” (Based on Aesop’s fable “The Tortoise and the Hare”.)</p>',
+  lesson='<p>Slow and steady wins the race. Keeping going matters more than being the fastest, and it’s never kind to laugh at someone for being different. The story also shows a good way to lose: Clover congratulates Shelly.</p>',
+  before=['Who is faster, a turtle or a bunny? Why?', 'Have you ever been in a race? How did it feel?', 'What does “don’t give up” mean?'],
+  after=['Why did Clover laugh at Shelly?', 'Who was the judge of the race?', 'Why did Clover take a nap?', 'How did Shelly win the race?', 'What did Clover say at the end? Was that kind?', 'What is something you are learning that takes time?'],
+  activities=['<b>Turtle and bunny race:</b> have a “slow and steady” walking race and a hopping race outside. Which was easier to keep going?',
+   '<b>Step by step:</b> pick something hard, like tying shoes or writing a name, and practise a little every day for a week.',
+   '<b>Good sport:</b> practise saying “Well done!” and shaking hands after a game, the way Clover did.',
+   '<b>Make it yours:</b> in Telar Stories, add more animals to the race and give them their own lines.'],
+  pages=[('Color Shelly and Clover', 'A coloring page with Shelly the turtle and Clover the bunny, and a box to draw the finish line.'), ('Put the story in order', 'Four pictures from the story to number 1 to 4, then retell. Answers at the bottom.'), ('Think, talk and draw', 'Four questions and a big box to draw your own race.')]),
+ dict(slug='everyone-can-play', id='play', title='Everyone Can Play',
+  desc='A free narrated picture-book story about Sam, a new boy in a wheelchair, and the friends who change their game so that everyone can play, with a free printable activity pack.',
+  age='Ages 3 to 8', mins='About 1½ minutes', theme='Inclusion, kindness, friendship',
+  summary='<p>It’s the first week of school, and there’s a new boy in Mateo’s class. His name is Sam, and he has a bright red wheelchair. At recess, Mateo, Jayden and Kai run off to play soccer while Sam watches from the side. “I wish I could play too,” he says quietly. Mateo hears him and invites him in. “I can’t kick the ball,” says Sam. “That’s okay. Let’s find a way!” Then Ji-woo has an idea: Sam can throw the ball, and everyone can pass with their hands. Sam rolls across the playground, takes aim, and scores! After that, the friends play together every day.</p>',
+  lesson='<p>When we look for a way, everyone can play. The story helps children notice who is left out, ask them to join in, and work together to change a game so that it works for everyone.</p>',
+  before=['How do you feel when you want to join a game?', 'What games do you like to play at recess?', 'Look at the title scene. Who do you think the friends are?'],
+  after=['How did Sam feel when he watched the game?', 'What did Mateo do when he heard Sam?', 'Whose idea was it to change the game? What was the idea?', 'How did everyone feel when Sam scored?', 'What else did the friends do together?', 'Who could you invite to play with you?'],
+  activities=['<b>Change the game:</b> take a favorite game and find a way to play it sitting down, with eyes closed, or with one hand, so that more people can join.',
+   '<b>Invite someone:</b> practise saying “Do you want to play with us?” and think of who you could ask this week.',
+   '<b>Ideas together:</b> in a group, list as many ways to play catch as you can. Every idea counts!',
+   '<b>Make it yours:</b> in Telar Stories, add your own scene where the friends play a new game together.'],
+  pages=[('Color Sam and Mateo', 'A coloring page with Sam and Mateo, and a box to draw a ball.'), ('Put the story in order', 'Four pictures from the story to number 1 to 4, then retell. Answers at the bottom.'), ('Think, talk and draw', 'Four questions and a big box to draw a game everyone can play.')]),
 ]
 SP = os.path.join(SITE, 'stories'); os.makedirs(SP, exist_ok=True)
+from activities import DESC as _ADESC
 import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from games import make_images, memory_game, order_game, games_hub, GCSS, MEMORY_TEXT
 make_images()
 STYLE2 = '<style>.meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.meta span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.pv figure{margin:0}.pv img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}.pv figcaption{font-size:13px;color:var(--muted);margin-top:4px}.dl{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}.dl .btn{display:inline-block;margin-top:8px}@media(max-width:560px){.pv{grid-template-columns:1fr 1fr}}</style>'
 for st in STORIES:
     sl = st['slug']; li = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
-    pv = ''.join(f'<figure><img src="../../printables/{sl}-p{i}.webp" width="579" height="819" alt="{E(t)} – printable page {i}" loading="lazy"><figcaption><b>{E(t)}</b><br>{E(d)}</figcaption></figure>' for i, (t, d) in enumerate(st['pages'], 1))
+    pv = ''.join(f'<figure><img src="../../printables/{sl}-p{i}.webp" width="579" height="819" alt="{E(t)} – printable page {i}" loading="lazy"><figcaption><b>{E(t)}</b><br>{E(d)}</figcaption></figure>' for i, (t, d) in enumerate(st['pages'] + _ADESC, 1))
     body = (f'{STYLE2}<p class="crumb"><a href="../">Stories</a></p><h1>{E(st["title"])}</h1>'
       f'<div class="meta"><span>{E(st["age"])}</span><span>{E(st["mins"])}</span><span>{E(st["theme"])}</span></div>'
       f'<p class="lead">{E(st["desc"])}</p>'
@@ -482,8 +519,8 @@ for st in STORIES:
       f'<h2>The story</h2>{st["summary"]}<h2>What it teaches</h2>{st["lesson"]}'
       f'<h2 id="play">Play: put the story in order</h2>{GCSS}{order_game(sl)}'
       f'<h2>Before the story</h2>{li(st["before"])}<h2>After the story: questions to talk about</h2>{li(st["after"])}'
-      f'<h2>Free printable activity pack</h2><p>Three pages to print at home, in class or at church. Black-and-white friendly, A4 and US Letter.</p><div class="pv">{pv}</div>'
-      f'<div class="dl"><b>{E(st["title"])} – activity pack</b> (PDF, 3 pages)<br><a class="btn primary" href="../../printables/{sl}-activities.pdf" download>⬇ Download the printables</a></div>'
+      f'<h2>Free printable activity pack</h2><p>Nine pages to print at home, in class or at church: coloring, story order, questions, a maze, dot-to-dot, word search, shadow matching, spot the difference and a secret code. A4 and US Letter. Everything works in black and white, though spot the difference is easiest in color.</p><div class="pv">{pv}</div>'
+      f'<div class="dl"><b>{E(st["title"])} – activity pack</b> (PDF, 9 pages)<br><a class="btn primary" href="../../printables/{sl}-activities.pdf" download>⬇ Download the printables</a></div>'
       f'<h2>Activities to try</h2>{li(st["activities"])}'
       f'<h2>Make it your own</h2><p>Open the story in Telar Stories and change anything: your child’s name, the words, the music or the voice. You can record your own voice for each scene and save the finished story as an MP4 video to share with family. See <a href="../../guides/first-story-video/">Make your first story video</a>.</p>'
       f'<p class="tip"><b>Free to use:</b> print as many copies as you need for your family, class or church. Please don’t sell them.</p>' + (f'<h2>More stories</h2><ul>' + ''.join(f'<li><a href="../{o["slug"]}/">{E(o["title"])}</a></li>' for o in STORIES if o is not st) + '</ul>'))

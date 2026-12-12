@@ -119,6 +119,9 @@ PACKS = {
    draw='Draw your favorite thing God made', drawsub='A flower, an animal, the ocean, the stars... or YOU!', name='My picture is called'),
 }
 
+from activities_data import NEW_PACKS, EXTRA
+PACKS.update(NEW_PACKS)
+
 def scene(bg, chars, name):
     im = Image.open(BG + bg + '.webp').convert('RGBA').resize((1280, 720))
     for k, x, y, h in chars:
@@ -180,7 +183,13 @@ def build(slug, d):
     c.setFont('P', 11); c.drawString(M, y - 4, d['drawsub'])
     c.setLineWidth(2); c.roundRect(M, 80, W - 2 * M, y - 100, 14)
     c.setFont('P', 11); c.drawString(M + 12, 92, d['name'] + ': ' + '_' * (62 - len(d['name'])))
-    footer(c); c.showPage(); c.save()
+    footer(c); c.showPage()
+    # 4-9: maze, dot-to-dot, word search, matching, spot the difference, secret code
+    if slug in EXTRA:
+        import activities as A
+        e = dict(EXTRA[slug]); bg, chars, _ = d['scenes'][e['spot']]; e['spot'] = (bg, [tuple(x) for x in chars])
+        for f in A.PAGES: f(c, e, slug, footer)
+    c.save()
 
 if __name__ == '__main__':
     import subprocess
@@ -188,5 +197,5 @@ if __name__ == '__main__':
         if len(sys.argv) > 1 and slug not in sys.argv[1:]: continue
         build(slug, d)
         subprocess.run(['pdftoppm', '-r', '70', '-png', OUT + slug + '-activities.pdf', TMP + 'pv'], check=True)
-        for i in (1, 2, 3): Image.open(f'{TMP}pv-{i}.png').save(f'{OUT}{slug}-p{i}.webp', 'WEBP', quality=80)
+        for i in range(1, 10 if slug in EXTRA else 4): Image.open(f'{TMP}pv-{i}.png').save(f'{OUT}{slug}-p{i}.webp', 'WEBP', quality=80)
         print('ok', slug)
