@@ -11,14 +11,14 @@ S['jonah'] = ('Jonah and the Big Fish', 'jonah', 'jonahFish', [
  ('ocean-fish', 'in', 'Jonah and the Big Fish', 'A story from the Bible.', "ch('jonah-whale',760,650,380)"),
  ('bethlehem-street', 'out', '', 'Long ago, God spoke to a man named Jonah. "Go to the big city of Nineveh," God said. "Tell the people there to stop doing wrong things."', "ch('jonah-talking',640,715,470)"),
  ('bethlehem-street', 'in', '', 'But Jonah did not want to go. He crossed his arms, said "No!", and walked the other way.', "ch('jonah-grumpy',330,715,460,{move:'walk'})"),
- ('clip-sunset-cove', 'out', '', 'Jonah got on a boat that was sailing far, far away from Nineveh. He thought he could run away from God.', ''),
- ('clip-sunset-cove', 'in', '', 'But out at sea, a great storm came. The wind howled and the waves crashed. "This storm is my fault," said Jonah. "Throw me into the sea, and it will be calm."', "ch('jonah-praying',640,715,430,{light:'night'})"),
+ ('seashore-waves', 'out', '', 'Jonah got on a boat that was sailing far, far away from Nineveh. He thought he could run away from God.', "ch('jonah-grumpy',545,420,190),ch('sailboat',640,475,280)"),
+ ('seashore-waves', 'in', '', 'But out at sea, a great storm came. The wind howled and the waves crashed. "This storm is my fault," said Jonah. "Throw me into the sea, and it will be calm."', "ch('jonah-praying',545,415,165,{light:'night'}),ch('sailboat',640,475,280,{light:'night'})"),
  ('ocean-fish', 'in', '', 'Splash! Down, down went Jonah into the deep water. Then God sent a big fish, and gulp! The fish swallowed Jonah whole.', "ch('jonah-whale',720,650,400)"),
  ('ocean-fish', 'in', '', 'For three days and three nights, Jonah sat inside the big fish, and there he prayed. "I\'m sorry, God. Thank you for saving me. I will do what you ask."', "ch('jonah-whale-praying',720,650,400)"),
- ('sunny-beach', 'out', '', 'Then God spoke to the fish, and it spat Jonah out onto the beach. Jonah waved goodbye to the big fish. "Thank you, God!"', "ch('jonah-goodbye',820,715,470)"),
+ ('seashore-waves', 'out', '', 'Then God spoke to the fish, and it spat Jonah out onto the beach. Jonah waved goodbye to the big fish. "Thank you, God!"', "ch('whale-swimming',380,525,200),ch('jonah-goodbye',1060,715,460)"),
  ('bethlehem-street', 'in', '', 'This time, Jonah went straight to Nineveh. "God wants you to stop doing wrong," he told the people. "Turn back to Him!"', "ch('jonah-talking',640,715,470)"),
  ('noah-village', 'out', '', 'The people of Nineveh listened. They were sorry for the wrong things they had done, and God forgave them, because God is kind and loves everyone.', "ch('jonah-praying',640,715,420)"),
- ('sunny-beach', 'in', '', 'We can never run away from God. And when we say sorry, God is always ready to forgive. (Jonah 1 to 3)', "ch('jonah-goodbye',640,715,470)"),
+ ('seashore-waves', 'in', '', 'We can never run away from God. And when we say sorry, God is always ready to forgive. (Jonah 1 to 3)', "ch('whale-swimming',360,515,180),ch('jonah-goodbye',900,715,460)"),
 ])
 S['race'] = ('The Turtle and the Bunny', 'race', 'turtleRace', [
  ('village-park', 'in', 'The Turtle and the Bunny', 'Slow and steady wins the race.', "ch('shelly-wave',470,715,230),ch('clover-wave',800,715,245)"),
