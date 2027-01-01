@@ -323,7 +323,12 @@ def page(title, desc, body, depth, path=''):
 os.makedirs(OUT, exist_ok=True)
 cards = ''.join(f'<a class="card" href="{s}/"><b>{E(t)}</b><span>{E(d)}</span></a>' for s, t, d, _ in G)
 open(os.path.join(OUT, 'index.html'), 'w').write(page('Guides', 'How to make story videos with Telar Stories.',
-    '<h1>Telar Stories guides</h1><p class="lead">Short, friendly guides for making story videos. No editing skills needed.</p>' + f'<div class="cards">{cards}</div>', 1, 'guides/'))
+    '<h1>Telar Stories guides</h1><p class="lead">Short, friendly guides for making story videos. No editing skills needed.</p>' + f'<div class="cards">{cards}</div>'
+    + '<h2>Where to start</h2><p><b>New to Telar Stories?</b> Start with <a href="first-story-video/">your first story video</a>: open a ready-made story, press play and save it. It takes about five minutes and shows you every part of the app.</p>'
+    + '<p><b>Writing your own?</b> Read <a href="write-a-story/">a short story in ten scenes</a> first, then <a href="pictures-and-movement/">pictures and movement</a>. Ten scenes of one or two sentences each make a video of about two minutes, which is the right length for young children.</p>'
+    + '<p><b>Making it sound right?</b> The <a href="voices-and-pronunciation/">voices guide</a> covers the AI storyteller, recording your own voice, and fixing names the AI voice says wrongly. A parent or teacher’s own voice often holds a child’s attention better than any narrator.</p>'
+    + '<h2>Ideas by occasion</h2><p>For church, the <a href="bible-story-sunday-school/">Sunday school guide</a> shows how to keep a Bible story faithful and simple. At home, a <a href="bedtime-story-for-your-child/">personal bedtime story</a> with your child’s name and pet makes a calm end to the day. Teachers will find routines for reading, values and languages in <a href="story-videos-in-the-classroom/">using story videos in the classroom</a>, and the <a href="christmas-story-video/">Christmas guide</a> covers the Nativity and family greetings.</p>'
+    + '<p>Every story on the site also has a free <a href="../stories/">printable activity pack</a> with coloring, story order, questions and six puzzle pages.</p>', 1, 'guides/'))
 for i, (s, t, d, body) in enumerate(G):
     nxt = G[i + 1] if i + 1 < len(G) else None
     foot = '<div class="next">' + (f'<a class="btn" href="../{nxt[0]}/">Next: {E(nxt[1])} →</a>' if nxt else '') + '<a class="btn primary" href="../../">Open the app</a></div>'
@@ -505,13 +510,25 @@ STORIES = [
 ]
 SP = os.path.join(SITE, 'stories'); os.makedirs(SP, exist_ok=True)
 from activities import DESC as _ADESC
+from activities_data import EXTRA as _EX
+def _adesc(sl):
+    # the six puzzle pages, described with this story's own characters and words
+    e = _EX.get(sl)
+    if not e: return _ADESC
+    names = lambda ks: ', '.join(n for _, n in ks[:-1]) + ' and ' + ks[-1][1] if len(ks) > 1 else ks[0][1]
+    return [('Find the way!', e['maze']['say']),
+            ('Dot-to-dot', f'Join the dots to finish {e.get("dotname", "a story friend")}.'),
+            ('Word search', 'Find ' + ', '.join(w.lower() for w in e['words'][:-1]) + ' and ' + e['words'][-1].lower() + '.'),
+            ('Match the shadows', f'Match {names(e["match"])} to their shadows.'),
+            ('Spot the difference', 'Two pictures from the story with five differences.'),
+            ('Crack the secret code', f'Decode a {len(e["code"].split())}-word message from the story.')]
 import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from games import make_images, memory_game, order_game, games_hub, GCSS, MEMORY_TEXT
 make_images()
 STYLE2 = '<style>.meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.meta span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}.pv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.pv figure{margin:0}.pv img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}.pv figcaption{font-size:13px;color:var(--muted);margin-top:4px}.dl{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0}.dl .btn{display:inline-block;margin-top:8px}@media(max-width:560px){.pv{grid-template-columns:1fr 1fr}}</style>'
 for st in STORIES:
     sl = st['slug']; li = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
-    pv = ''.join(f'<figure><img src="../../printables/{sl}-p{i}.webp" width="579" height="819" alt="{E(t)} – printable page {i}" loading="lazy"><figcaption><b>{E(t)}</b><br>{E(d)}</figcaption></figure>' for i, (t, d) in enumerate(st['pages'] + _ADESC, 1))
+    pv = ''.join(f'<figure><img src="../../printables/{sl}-p{i}.webp" width="579" height="819" alt="{E(t)} – printable page {i}" loading="lazy"><figcaption><b>{E(t)}</b><br>{E(d)}</figcaption></figure>' for i, (t, d) in enumerate(st['pages'] + _adesc(sl), 1))
     body = (f'{STYLE2}<p class="crumb"><a href="../">Stories</a></p><h1>{E(st["title"])}</h1>'
       f'<div class="meta"><span>{E(st["age"])}</span><span>{E(st["mins"])}</span><span>{E(st["theme"])}</span></div>'
       f'<p class="lead">{E(st["desc"])}</p>'
@@ -519,11 +536,10 @@ for st in STORIES:
       f'<h2>The story</h2>{st["summary"]}<h2>What it teaches</h2>{st["lesson"]}'
       f'<h2 id="play">Play: put the story in order</h2>{GCSS}{order_game(sl)}'
       f'<h2>Before the story</h2>{li(st["before"])}<h2>After the story: questions to talk about</h2>{li(st["after"])}'
-      f'<h2>Free printable activity pack</h2><p>Nine pages to print at home, in class or at church: coloring, story order, questions, a maze, dot-to-dot, word search, shadow matching, spot the difference and a secret code. A4 and US Letter. Everything works in black and white, though spot the difference is easiest in color.</p><div class="pv">{pv}</div>'
+      f'<h2>Free printable activity pack</h2><p>Nine pages for {E(st["title"])}, A4 and US Letter.</p><div class="pv">{pv}</div>'
       f'<div class="dl"><b>{E(st["title"])} – activity pack</b> (PDF, 9 pages)<br><a class="btn primary" href="../../printables/{sl}-activities.pdf" download>⬇ Download the printables</a></div>'
       f'<h2>Activities to try</h2>{li(st["activities"])}'
-      f'<h2>Make it your own</h2><p>Open the story in Telar Stories and change anything: your child’s name, the words, the music or the voice. You can record your own voice for each scene and save the finished story as an MP4 video to share with family. See <a href="../../guides/first-story-video/">Make your first story video</a>.</p>'
-      f'<p class="tip"><b>Free to use:</b> print as many copies as you need for your family, class or church. Please don’t sell them.</p>' + (f'<h2>More stories</h2><ul>' + ''.join(f'<li><a href="../{o["slug"]}/">{E(o["title"])}</a></li>' for o in STORIES if o is not st) + '</ul>'))
+      f'<p class="tip">You can change the words, names or voice of this story in Telar Stories (<a href="../../guides/first-story-video/">how</a>). Printables are free for families, classes and churches; please don’t sell them.</p>' + (f'<h2>More stories</h2><ul>' + ''.join(f'<li><a href="../{o["slug"]}/">{E(o["title"])}</a></li>' for o in STORIES if o is not st) + '</ul>'))
     os.makedirs(os.path.join(SP, sl), exist_ok=True)
     open(os.path.join(SP, sl, 'index.html'), 'w').write(page(st['title'] + ': free story and printables', st['desc'], body, 2, f'stories/{sl}/'))
 cards2 = ''.join(f'<a class="card" href="{x["slug"]}/"><b>{E(x["title"])}</b><span>{E(x["desc"])}</span></a>' for x in STORIES)
