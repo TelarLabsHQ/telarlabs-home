@@ -216,6 +216,9 @@ CATS = [('Teaching', 'For teachers', 'Quizzes, writing, whiteboards and classroo
 APPS = {a['name']: a for a in CFG['apps']}
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
+import datetime as _dt
+TODAY = (_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(hours=8)).strftime('%Y-%m-%d')
+
 def load_guides():
     out = []
     for f in sorted(glob.glob(os.path.join(GDIR, '*.html'))):
@@ -227,6 +230,12 @@ def load_guides():
         g.setdefault('updated', g['date'])
         g['words'] = len(re.sub(r'<[^>]+>', ' ', body).split())
         g['mins'] = max(1, round(g['words'] / 220))
+        # Scheduled articles stay hidden until their date (Manila time),
+        # unless SHOW_ALL=1 is set for a preview build.
+        if g['date'] > TODAY and os.environ.get('SHOW_ALL') != '1':
+            import shutil
+            shutil.rmtree(os.path.join(PUB, 'guides', g['slug']), ignore_errors=True)
+            continue
         out.append(g)
     order = CFG.get('guides_order', [])
     out.sort(key=lambda g: (order.index(g['slug']) if g['slug'] in order else 99, g['title']))
